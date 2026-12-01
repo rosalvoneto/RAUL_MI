@@ -69,3 +69,8 @@ Reinvent4/data/raw/
 
 # ----- Local machine crumbs -----
 _phase0_origin_snapshot/
+
+# ----- Local provenance / packaging leftovers (not required to run methods) -----
+HISTORICAL_PATH_RECORDS.md
+MANIFEST.csv
+RAUL_MI_ROOT.py

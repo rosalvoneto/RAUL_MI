@@ -36,9 +36,9 @@ datasets/dopamine/Dopamine_TST_foldN.csv
 
 Resolved by `DrugEx/src/paths.py` (`DATASET_SPECS["dopamine"]`).
 
-Historical provenance (do not rewrite): prepare_meta / run_info still record
-`dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_*.csv`. See
-`../HISTORICAL_PATH_RECORDS.md`.
+Historical provenance (do not rewrite): prepare_meta / run_info may still record
+legacy `Dopamine_100_ok_*.csv` paths from the original development runs. Runtime
+code uses `datasets/dopamine/Dopamine_{TRN,TST}_foldN.csv`.
 
 Prepared fold artefacts live under `DrugEx/data/` (including
 `*_prepare_meta.txt` and encoded graph data where present).

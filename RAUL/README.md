@@ -156,5 +156,5 @@ Evaluation/scripts/run_raul_argmax_eval_folds.sh
 
 - Published reporting uses `last_policy.pth` (final epoch), not early-stopped `best_policy.pth`.
 - Training seed **42**; stochastic generation seed **12345** (as used in the manuscript protocol).
-- Historical absolute paths in archived `meta.json` / logs are provenance only — see
-  `../HISTORICAL_PATH_RECORDS.md`.
+- Archived `meta.json` / logs may still mention legacy absolute paths from the
+  original development machine; runtime code uses portable `datasets/` paths.
