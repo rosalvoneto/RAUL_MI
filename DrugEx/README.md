@@ -18,23 +18,6 @@ Portable data paths:
 - TRN: `datasets/dopamine/Dopamine_TRN_foldN.csv`
 - TST: `datasets/dopamine/Dopamine_TST_foldN.csv`
 
-(Resolved by `src/paths.py`.)
-
-## Is this Lameijer-style refinement?
-
-**No.** Upstream DrugEx ([CDDLeiden/DrugEx](https://github.com/CDDLeiden/DrugEx),
-[docs](https://cddleiden.github.io/DrugEx/docs/use.html)) provides:
-
-| DrugEx capability | Lameijer-style refinement? |
-|---|---|
-| *De novo* generation (RNN / Transformer) | No |
-| Multi-objective RL over a generator | No |
-| Scaffold / fragment-constrained generation (Graph Transformer) | Closest analogue, but still substructure-conditioned generation — not step-wise lead editing |
-
-There is no iterative “refinement” API like the Lameijer-9 operators used by RAUL.
-The published baseline protocol here is **Graph B**: Graph Transformer fine-tune + RL,
-Murcko fragment conditioning at evaluation (`frag_mode: murcko`), N=32 per lead.
-
 ## Environment (dedicated conda)
 
 Do **not** install DrugEx into the RAUL venv.
@@ -95,8 +78,6 @@ Typical outputs:
 - Graph A: `results/<run_id>_graph_pretrained_fragcond_murcko/`
 - Graph B: `results/<run_id>_graph_rl_fragcond_murcko/`
 
-Large `*.pkg` weights are **gitignored** and stay on your machine (or are downloaded locally).
-
 ## Layout
 
 ```text
@@ -112,11 +93,3 @@ DrugEx/
   models/       # FT/RL checkpoints (local; gitignored *.pkg)
   results/      # evaluation artefacts
 ```
-
-## Limitations
-
-1. DrugEx is generative / *de novo* RL; RAUL is masked refinement over Lameijer successors.
-2. During RL training, Tanimoto-to-lead is **not** in the reward (no episode lead); it enters at evaluation.
-3. Graph similarity uses **scaffold/fragment conditioning**, not Tanimoto in the RL reward.
-4. Finite sampling budget (`n_per_lead` / pool size) affects observed success rates.
-5. Numerical comparison with RAUL/Greedy is **not** apple-to-apple.
