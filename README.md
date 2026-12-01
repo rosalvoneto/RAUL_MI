@@ -45,8 +45,6 @@ This README focuses on **how to run** the methods. It intentionally does **not**
 | `Evaluation/` | Shared metric scripts and regenerated table builders |
 | `environment/` | Dependency notes for RAUL, DrugEx, and REINVENT4 |
 
-**Not distributed via Git (kept locally / external):** large DrugEx `*.pkg` weights, REINVENT4 `*.chkpt` checkpoints, the external Mol2Mol prior, local validation scratch (`reproduction/`), and the journal Supporting Information package (`Supporting_Information/`). See `DrugEx/REPRODUCIBILITY.md`, `Reinvent4/REPRODUCIBILITY.md`, and `Reinvent4/EXTERNAL_DEPENDENCIES.md`.
-
 ---
 
 ## Requirements (RAUL & Greedy)
@@ -136,8 +134,7 @@ cd DrugEx
 ./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b
 ```
 
-Protocol details, versions, and limitations: **`DrugEx/REPRODUCIBILITY.md`**.  
-Large pretrained / FT / RL `*.pkg` files are gitignored; place them under `DrugEx/models/` and `DrugEx/pretrained/` locally (or download as described in `DrugEx/env_notes/`).
+Protocol details and versions: **`DrugEx/REPRODUCIBILITY.md`**.  
 
 ---
 
@@ -153,7 +150,6 @@ cd Reinvent4
 ```
 
 Official TOMLs live under `Reinvent4/configs/`.  
-Checkpoints `*.chkpt` are gitignored and remain on your machine if you already generated them.  
 Full checklist: **`Reinvent4/REPRODUCIBILITY.md`** and **`Reinvent4/EXTERNAL_DEPENDENCIES.md`**.
 
 ---
@@ -166,8 +162,6 @@ Portable fold CSVs:
 datasets/dopamine/Dopamine_{TRN,TST}_fold{1..5}.csv
 datasets/zinc_small/Zinc_Small_{TRN,TST}_fold{1..5}.csv
 ```
-
-Historical filename mapping (legacy `_100_ok_` tokens in archived run metadata) is documented in `HISTORICAL_PATH_RECORDS.md`. Runtime code uses the portable names above.
 
 ---
 
@@ -184,13 +178,6 @@ https://doi.org/10.1002/minf.70068
 ```
 
 (Exact bibliographic details follow the publisher’s final citation format.)
-
----
-
-## License & third-party software
-
-- RAUL / Greedy code in this repository: see project license file if present, otherwise contact the authors.
-- **DrugEx**, **REINVENT4**, and pretrained priors remain under their respective upstream licenses; this package only ships configs, scripts, and documentation needed for protocol-level reproduction.
 
 ---
 
