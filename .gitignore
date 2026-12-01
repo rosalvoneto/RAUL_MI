@@ -64,3 +64,10 @@ Reinvent4/data/raw/
 
 # ----- Optional local TensorBoard / profiler dumps -----
 **/profiler_traces/
+
+# ----- Local machine inventories / process crumbs (not for public clone) -----
+reproduction/**/rladenovo_mtime_*.tsv
+reproduction/**/*.pid
+reproduction/**/monitor_status.txt
+reproduction/**/nohup*.log
+_phase0_origin_snapshot/
