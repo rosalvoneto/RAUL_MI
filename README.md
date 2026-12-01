@@ -134,7 +134,7 @@ cd DrugEx
 ./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b
 ```
 
-Protocol details and versions: **`DrugEx/REPRODUCIBILITY.md`**.  
+Protocol details and versions: `DrugEx/README.md` / `DrugEx/config.yaml`.  
 
 ---
 
@@ -150,7 +150,7 @@ cd Reinvent4
 ```
 
 Official TOMLs live under `Reinvent4/configs/`.  
-Full checklist: **`Reinvent4/REPRODUCIBILITY.md`** and **`Reinvent4/EXTERNAL_DEPENDENCIES.md`**.
+See `Reinvent4/README.md`, fold TOMLs under `Reinvent4/configs/`, and `Reinvent4/EXTERNAL_DEPENDENCIES.md`.
 
 ---
 

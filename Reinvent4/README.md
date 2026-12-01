@@ -2,8 +2,7 @@
 
 Self-contained REINVENT4 experiment under `Reinvent4/` (RAUL_MI release).
 
-For protocol checklist, prior requirements, and version notes, see
-**`REPRODUCIBILITY.md`** and **`EXTERNAL_DEPENDENCIES.md`**.
+Prior requirements: **`EXTERNAL_DEPENDENCIES.md`**. Fold TOMLs under `configs/`.
 For scientific results, read the [paper](https://doi.org/10.1002/minf.70068).
 
 ## Task
@@ -88,7 +87,6 @@ Also writes `rl_training_curves.csv`. Use `--no-nll` to omit the Agent NLL axis.
 ```text
 Reinvent4/
   README.md
-  REPRODUCIBILITY.md
   EXTERNAL_DEPENDENCIES.md
   env_notes/
   src/          # paths, C1+SA helpers, TOML templates

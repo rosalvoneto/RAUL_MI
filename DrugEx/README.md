@@ -2,7 +2,7 @@
 
 Self-contained DrugEx experiment under `DrugEx/` (RAUL_MI release).
 
-For protocol checklist and version notes, see **`REPRODUCIBILITY.md`**.
+Hyperparameters live in `config.yaml`; environment notes in `env_notes/`.
 For scientific results and discussion, read the [paper](https://doi.org/10.1002/minf.70068).
 
 ## Task
@@ -83,7 +83,6 @@ Typical outputs:
 ```text
 DrugEx/
   README.md
-  REPRODUCIBILITY.md
   config.yaml
   env_notes/
   src/          # C1+SA scoring, RL env helpers, CPU patch
