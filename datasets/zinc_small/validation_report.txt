@@ -1,0 +1,265 @@
+========================================================================
+VALIDATION REPORT — ZINC Small Scaffold-Split (elegível≈200 pós-exclusão)
+========================================================================
+File prefix: Zinc_Small_TRN/TST_fold{k}.csv
+Output dir: /home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small
+subsampling_seed: 42
+block_trim_seed: 42 (reduz bloco sempre-treino no TRN; ≠ seed de treino)
+target_eligible: 200 (faixa [190,210])
+target_trn_size (após trim do benzeno): 160
+NOTE: Low/High checado vs Zinc_1000 scaffold folds (±5.0 pp). Seção de folds abaixo = pré-trim (TRN com bloco benzeno completo); CSVs finais e seção REDUÇÃO DO BLOCO refletem TRN≈160.
+
+========================================================================
+SUBAMOSTRAGEM ESTRATIFICADA ITERATIVA (elegível≈200 pós-exclusão)
+========================================================================
+Fonte do pool curado: /home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2
+Tamanho do pool Dopamine (referência): 200
+subsampling_seed (NÃO é seed de treino): 42
+target_eligible (pós-exclusão de blocos grandes): 200
+Estratégia por iteração: 50% Low + 50% High; depois aplica limiar de bloco.
+
+ANTES (pool ZINC curado ~1000):
+  N=1000
+  Low/High/other: 500 / 500 / 0
+  Low%: 50.00  High%: 50.00
+  LogP: 2.4233 ± 1.0657
+  Heavy-atom-count: 14.8510 ± 1.3163
+
+DEPOIS (pool ZINC Small aceito):
+  N=290
+  Low/High/other: 145 / 145 / 0
+  Low%: 50.00  High%: 50.00
+  LogP: 2.4477 ± 1.0595
+  Heavy-atom-count: 14.7379 ± 1.3796
+
+COMPARAÇÃO LADO A LADO
+  metric                                 full          small
+  N                                      1000            290
+  Low count                               500            145
+  High count                              500            145
+  Low %                                 50.00          50.00
+  High %                                50.00          50.00
+  LogP mean                            2.4233         2.4477
+  LogP std                             1.0657         1.0595
+  Heavy mean                          14.8510        14.7379
+  Heavy std                            1.3163         1.3796
+
+OK: Low/High = 50/50 no pool total amostrado (Low=145, High=145).
+========================================================================
+
+========================================================================
+HISTÓRICO DE ITERAÇÕES DE SUBAMOSTRAGEM
+========================================================================
+Alvo: pool elegível para TST ≈ 200 (faixa configurável), após exclusão de blocos size > test_size×max_block_size_ratio.
+
+ it  N_total   Low  High  always   elig n_excl  ok  exclusões / nota
+  1      290   145   145     100    190      1   Y  c1ccccc1:100
+     → convergido (elegível na faixa alvo)
+
+CONVERGÊNCIA: it=1, N_total=290, elegível=190, sempre-treino=100.
+========================================================================
+
+========================================================================
+VALIDATION REPORT — Scaffold-Split CV Folds
+========================================================================
+Dataset: zinc
+Output dir: /home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small
+Pool size: 290
+N folds: 5
+Target test_size_per_fold: 40
+max_block_size_ratio: 1.0
+Limiar de exclusão (size > limiar): 40.00
+Balance tolerance: ±5.0 pp
+
+------------------------------------------------------------------------
+BLOCOS EXCLUÍDOS DA ROTAÇÃO DE TESTE
+------------------------------------------------------------------------
+N blocos excluídos: 1 (100 moléculas = 34.48% do pool)
+Esses scaffolds ficam SEMPRE no TRN de todos os folds (nunca no TST de nenhum).
+
+Scaffold                                   size   % pool
+c1ccccc1                                    100   34.48%
+
+OK: TSTs mutuamente exclusivos; união = pool elegível; blocos excluídos nunca entram em TST.
+Pool elegível para TST: 190 | sempre-treino: 100
+Tamanhos TST por fold: [38, 38, 38, 38, 38] (min=38, max=38, amplitude=0)
+
+------------------------------------------------------------------------
+FOLD 1
+------------------------------------------------------------------------
+N TRN / TST: 252 / 38
+(a) Scaffold leakage: 0.00%  [SUCESSO]
+    scaffolds vazados: 0 / únicos=109
+(b) Low/High vs original: [SUCESSO]
+    Scaffold-Split TRN Low/High%: 49.60 / 50.40
+    Scaffold-Split TST Low/High%: 52.63 / 47.37
+    Original TRN Low/High%: 49.48 / 50.52
+    Original TST Low/High%: 53.38 / 46.62
+(c) Tamanhos:
+    TRN=252  TST=38  (pool - TST = TRN? True)
+    sempre-treino no TRN: 100/100
+(d) Distribuições:
+    LogP TRN: 2.4546 ± 1.0603
+    LogP TST: 2.4023 ± 1.0674
+    Heavy TRN: 14.7262 ± 1.4059
+    Heavy TST: 14.8158 ± 1.2048
+
+------------------------------------------------------------------------
+FOLD 2
+------------------------------------------------------------------------
+N TRN / TST: 252 / 38
+(a) Scaffold leakage: 0.00%  [SUCESSO]
+    scaffolds vazados: 0 / únicos=109
+(b) Low/High vs original: [SUCESSO]
+    Scaffold-Split TRN Low/High%: 49.60 / 50.40
+    Scaffold-Split TST Low/High%: 52.63 / 47.37
+    Original TRN Low/High%: 49.54 / 50.46
+    Original TST Low/High%: 53.03 / 46.97
+(c) Tamanhos:
+    TRN=252  TST=38  (pool - TST = TRN? True)
+    sempre-treino no TRN: 100/100
+(d) Distribuições:
+    LogP TRN: 2.4780 ± 1.0420
+    LogP TST: 2.2469 ± 1.1641
+    Heavy TRN: 14.7857 ± 1.3719
+    Heavy TST: 14.4211 ± 1.4072
+
+------------------------------------------------------------------------
+FOLD 3
+------------------------------------------------------------------------
+N TRN / TST: 252 / 38
+(a) Scaffold leakage: 0.00%  [SUCESSO]
+    scaffolds vazados: 0 / únicos=109
+(b) Low/High vs original: [SUCESSO]
+    Scaffold-Split TRN Low/High%: 49.60 / 50.40
+    Scaffold-Split TST Low/High%: 52.63 / 47.37
+    Original TRN Low/High%: 49.54 / 50.46
+    Original TST Low/High%: 53.03 / 46.97
+(c) Tamanhos:
+    TRN=252  TST=38  (pool - TST = TRN? True)
+    sempre-treino no TRN: 100/100
+(d) Distribuições:
+    LogP TRN: 2.4518 ± 1.0576
+    LogP TST: 2.4208 ± 1.0862
+    Heavy TRN: 14.6865 ± 1.3975
+    Heavy TST: 15.0789 ± 1.2166
+
+------------------------------------------------------------------------
+FOLD 4
+------------------------------------------------------------------------
+N TRN / TST: 252 / 38
+(a) Scaffold leakage: 0.00%  [SUCESSO]
+    scaffolds vazados: 0 / únicos=109
+(b) Low/High vs original: [SUCESSO]
+    Scaffold-Split TRN Low/High%: 49.60 / 50.40
+    Scaffold-Split TST Low/High%: 52.63 / 47.37
+    Original TRN Low/High%: 49.42 / 50.58
+    Original TST Low/High%: 53.79 / 46.21
+(c) Tamanhos:
+    TRN=252  TST=38  (pool - TST = TRN? True)
+    sempre-treino no TRN: 100/100
+(d) Distribuições:
+    LogP TRN: 2.4645 ± 1.0672
+    LogP TST: 2.3367 ± 1.0136
+    Heavy TRN: 14.8214 ± 1.2765
+    Heavy TST: 14.1842 ± 1.8579
+
+------------------------------------------------------------------------
+FOLD 5
+------------------------------------------------------------------------
+N TRN / TST: 252 / 38
+(a) Scaffold leakage: 0.00%  [SUCESSO]
+    scaffolds vazados: 0 / únicos=109
+(b) Low/High vs original: [SUCESSO]
+    Scaffold-Split TRN Low/High%: 49.60 / 50.40
+    Scaffold-Split TST Low/High%: 52.63 / 47.37
+    Original TRN Low/High%: 49.54 / 50.46
+    Original TST Low/High%: 53.03 / 46.97
+(c) Tamanhos:
+    TRN=252  TST=38  (pool - TST = TRN? True)
+    sempre-treino no TRN: 100/100
+(d) Distribuições:
+    LogP TRN: 2.4529 ± 1.0677
+    LogP TST: 2.4134 ± 1.0167
+    Heavy TRN: 14.7500 ± 1.3378
+    Heavy TST: 14.6579 ± 1.6485
+
+========================================================================
+RESUMO CONSOLIDADO
+========================================================================
+Fold   (a) Leakage    (b) Low/High     N_TRN   N_TST
+1      SUCESSO        SUCESSO            252      38
+2      SUCESSO        SUCESSO            252      38
+3      SUCESSO        SUCESSO            252      38
+4      SUCESSO        SUCESSO            252      38
+5      SUCESSO        SUCESSO            252      38
+Amplitude dos TSTs: max-min = 0 (min=38, max=38)
+
+RESULTADO GLOBAL: SUCESSO (leakage=0 e Low/High dentro da tolerância em todos os folds).
+========================================================================
+
+========================================================================
+REDUÇÃO DO BLOCO SEMPRE-TREINO PARA TRN≈160
+========================================================================
+Objetivo: aproximar o TRN do tamanho Dopamine (~160) SEM alterar o TST.
+Método: após o scaffold-split, o TRN de cada fold = (a) moléculas regulares (pool elegível − TST) + (b) bloco sempre-treino (scaffold='c1ccccc1'). Reduz-se APENAS (b), por subamostra aleatória com seed dedicada; (a) e o TST ficam intactos.
+block_trim_seed (NÃO é subsampling_seed nem seed de treino): 42
+target_trn_size: 160
+n_keep_benzeno por fold = max(0, target_trn_size − n_regular); tolerância Low/High pós-trim: ±5.0 pp vs Zinc_1000.
+
+Fold  TST TRN_pre regular benz_pre benz_keep TRN_pos   leak      L/H
+   1   38     252     152      100         8     160     OK       OK
+   2   38     252     152      100         8     160     OK       OK
+   3   38     252     152      100         8     160     OK       OK
+   4   38     252     152      100         8     160     OK       OK
+   5   38     252     152      100         8     160     OK       OK
+
+Detalhe por fold (composições e distribuições TRN antes→depois):
+  Fold 1:
+    TRN=160 = regular 152 + benzeno remanescente 8 (antes: TRN=252, benzeno=100); TST=38 (intacto)
+    Leakage pós-trim: 0.00% (scaffolds vazados=0) [SUCESSO]
+    Low/High TRN antes: 49.60 / 50.40
+    Low/High TRN depois: 51.88 / 48.12 [SUCESSO]
+    LogP TRN antes:  2.45 ± 1.06
+    LogP TRN depois: 2.37 ± 1.06
+    Heavy TRN antes:  14.73 ± 1.41
+    Heavy TRN depois: 14.59 ± 1.54
+  Fold 2:
+    TRN=160 = regular 152 + benzeno remanescente 8 (antes: TRN=252, benzeno=100); TST=38 (intacto)
+    Leakage pós-trim: 0.00% (scaffolds vazados=0) [SUCESSO]
+    Low/High TRN antes: 49.60 / 50.40
+    Low/High TRN depois: 52.50 / 47.50 [SUCESSO]
+    LogP TRN antes:  2.48 ± 1.04
+    LogP TRN depois: 2.40 ± 1.04
+    Heavy TRN antes:  14.79 ± 1.37
+    Heavy TRN depois: 14.68 ± 1.51
+  Fold 3:
+    TRN=160 = regular 152 + benzeno remanescente 8 (antes: TRN=252, benzeno=100); TST=38 (intacto)
+    Leakage pós-trim: 0.00% (scaffolds vazados=0) [SUCESSO]
+    Low/High TRN antes: 49.60 / 50.40
+    Low/High TRN depois: 50.00 / 50.00 [SUCESSO]
+    LogP TRN antes:  2.45 ± 1.06
+    LogP TRN depois: 2.40 ± 1.06
+    Heavy TRN antes:  14.69 ± 1.40
+    Heavy TRN depois: 14.56 ± 1.53
+  Fold 4:
+    TRN=160 = regular 152 + benzeno remanescente 8 (antes: TRN=252, benzeno=100); TST=38 (intacto)
+    Leakage pós-trim: 0.00% (scaffolds vazados=0) [SUCESSO]
+    Low/High TRN antes: 49.60 / 50.40
+    Low/High TRN depois: 53.12 / 46.88 [SUCESSO]
+    LogP TRN antes:  2.46 ± 1.07
+    LogP TRN depois: 2.36 ± 1.07
+    Heavy TRN antes:  14.82 ± 1.28
+    Heavy TRN depois: 14.74 ± 1.38
+  Fold 5:
+    TRN=160 = regular 152 + benzeno remanescente 8 (antes: TRN=252, benzeno=100); TST=38 (intacto)
+    Leakage pós-trim: 0.00% (scaffolds vazados=0) [SUCESSO]
+    Low/High TRN antes: 49.60 / 50.40
+    Low/High TRN depois: 52.50 / 47.50 [SUCESSO]
+    LogP TRN antes:  2.45 ± 1.07
+    LogP TRN depois: 2.36 ± 1.08
+    Heavy TRN antes:  14.75 ± 1.34
+    Heavy TRN depois: 14.66 ± 1.45
+
+RESULTADO PÓS-TRIM: SUCESSO (leakage=0, Low/High dentro da tolerância, TST intacto, trim só no bloco benzeno).
+========================================================================

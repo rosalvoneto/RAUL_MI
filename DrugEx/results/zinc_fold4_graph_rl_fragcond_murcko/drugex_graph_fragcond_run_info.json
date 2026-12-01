@@ -1,0 +1,40 @@
+{
+  "run_id": "zinc_fold4",
+  "config": "/home/cobra/Git/RLDeNovo/DrugEx/config.yaml",
+  "model": "/home/cobra/Git/RLDeNovo/DrugEx/models/zinc_fold4_graph_RL.pkg",
+  "tag": "rl",
+  "frag_mode": "murcko",
+  "tst": "/home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold4.csv",
+  "n_leads": 38,
+  "n_per_lead": 32,
+  "device": "cuda:NVIDIA GeForce RTX 4050 Laptop GPU",
+  "wall_seconds": 30.76572561264038,
+  "identity_summary": {
+    "n": 38.0,
+    "success_rate": 0.0,
+    "logp_ok_rate": 0.0,
+    "qed_ok_rate": 0.5526315789473685,
+    "tan_ok_rate": 1.0,
+    "sa_ok_rate": 0.8947368421052632
+  },
+  "graph_summary": {
+    "n": 38.0,
+    "success_rate": 0.0,
+    "logp_ok_rate": 0.6578947368421053,
+    "qed_ok_rate": 0.5526315789473685,
+    "tan_ok_rate": 0.0,
+    "sa_ok_rate": 0.7631578947368421
+  },
+  "joint3_count": 16,
+  "n_candidates_export": 960,
+  "generated_candidates_csv": "/home/cobra/Git/RLDeNovo/DrugEx/results/zinc_fold4_graph_rl_fragcond_murcko/generated_candidates.csv",
+  "criteria": {
+    "logp": [
+      2.0,
+      3.0
+    ],
+    "qed": 0.75,
+    "tanimoto": 0.7,
+    "sa_max": 4.0
+  }
+}

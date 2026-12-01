@@ -1,0 +1,29 @@
+eval_report_ARGMAX.txt
+========================================================================
+RAUL — Masked-PPO (explicit argmax) × evolutionary mutations × multi-property
+Checkpoint: LAST (last) | pick = actor logits argmax (masked)
+use_action_mask: True (Masked)
+Success: LogP∈[2,3] ∧ QED≥0.75 ∧ Tan≥0.70 ∧ SA≤4.0
+========================================================================
+
+policy_file = /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/last_policy.pth
+test_csv    = dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold5.csv
+n_eval      = 38   max_steps = 10   MAX_ACTIONS = 64
+
+SUCCESS RATE (held-out TST):
+  RAUL/PPO argmax (learned)  : 22/38 = 57.89%
+  Ceiling Greedy-slot0       : 22/38 = 57.89%
+  Floor   Random (masked)    : 0/38 = 0.00%
+
+  PPO − Random : +57.89 pp
+  Ceiling − PPO: +0.00 pp
+  PPO / Ceiling: 100.0%
+
+FINAL PROPERTIES — RAUL/PPO argmax:
+  LogP OK : 94.7%
+  QED OK  : 84.2%
+  Tan OK  : 63.2%
+  SA OK   : 94.7%
+  steps/mol: mean=5.16
+
+========================================================================

@@ -1,0 +1,23 @@
+{
+  "objective": "LogP[2,3] QED>=0.75 Tan>=0.70 SA<=4",
+  "obs_dim": 77,
+  "max_actions": 64,
+  "hidden_sizes": [
+    512,
+    256
+  ],
+  "max_steps": 10,
+  "gamma": 0.9,
+  "step_cost": 0.1,
+  "success_bonus": 2.0,
+  "use_action_mask": true,
+  "mask_tag": "Masked",
+  "n_train": 160,
+  "n_test": 20,
+  "vector_env": "DummyVectorEnv",
+  "train_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold3.csv",
+  "test_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold3.csv",
+  "best_policy_path": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold3/best_policy.pth",
+  "tensorboard_dir": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold3/tb",
+  "epoch_metrics_csv": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold3/epoch_metrics.csv"
+}

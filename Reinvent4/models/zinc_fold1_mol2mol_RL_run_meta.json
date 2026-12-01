@@ -1,0 +1,11 @@
+{
+  "mode": "reinforce_mol2mol",
+  "run_id": "zinc_fold1",
+  "toml": "/home/cobra/Git/RLDeNovo/Reinvent4/configs/zinc_fold1_train.toml",
+  "chkpt": "/home/cobra/Git/RLDeNovo/Reinvent4/models/zinc_fold1_mol2mol_RL.chkpt",
+  "seed": 42,
+  "wall_seconds": 2046.3859837055206,
+  "peak_ram_mib": 5706.223,
+  "reinvent_bin": "/home/cobra/miniforge3/envs/reinvent4/bin/reinvent",
+  "log": "/home/cobra/Git/RLDeNovo/Reinvent4/logs/zinc_fold1_train.log"
+}

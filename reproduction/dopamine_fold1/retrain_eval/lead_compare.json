@@ -1,0 +1,22 @@
+{
+  "raul": {
+    "label": "canonical_vs_retrain_RAUL",
+    "n": 40,
+    "n_canonical": 40,
+    "n_candidate": 40,
+    "success_a": 25,
+    "success_b": 25,
+    "n_diff_rows": 0,
+    "diffs_sample": [],
+    "status": "EXACT"
+  },
+  "greedy": {
+    "label": "canonical_vs_retrain_GREEDY",
+    "n": 40,
+    "success_a": 25,
+    "success_b": 25,
+    "n_diff_rows": 0,
+    "diffs_sample": [],
+    "status": "EXACT"
+  }
+}

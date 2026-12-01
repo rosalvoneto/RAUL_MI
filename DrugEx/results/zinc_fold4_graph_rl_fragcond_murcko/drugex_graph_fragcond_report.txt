@@ -1,0 +1,31 @@
+========================================================================
+DrugEx Graph — eval fragment-conditioned × C1+SA  run_id=zinc_fold4
+Sucesso: LogP∈[2,3] ∧ QED≥0.75 ∧ Tan≥0.70 ∧ SA≤4.0
+========================================================================
+
+model       = /home/cobra/Git/RLDeNovo/DrugEx/models/zinc_fold4_graph_RL.pkg
+tag         = rl
+frag_mode   = murcko
+test_csv    = /home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold4.csv
+n_leads     = 38
+n_per_lead  = 32
+device      = cuda:NVIDIA GeForce RTX 4050 Laptop GPU
+seed        = 42
+config      = /home/cobra/Git/RLDeNovo/DrugEx/config.yaml
+
+TAXA C1+SA:
+  Identity : 0/38 = 0.00%
+  Graph best-of-N/lead : 0/38 = 0.00%
+
+PROPRIEDADES (best-of-N):
+  LogP OK : 65.8%
+  QED OK  : 55.3%
+  Tan OK  : 0.0%
+  SA OK   : 76.3%
+  joint LogP∧QED∧SA (sem Tan): 16/38 = 42.1%
+
+TEMPO parede: 30.8s (0.51 min)
+
+NOTA: Similaridade entra via condicionamento (lead≈Mol2Mol; fallback murcko/brics).
+Tan≥0.70 continua critério de eval vs lead; não é reward explícito no RL.
+========================================================================

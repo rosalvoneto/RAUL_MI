@@ -1,0 +1,66 @@
+# =============================================================================
+# RAUL_MI — Option A release layout
+# Large weight files remain on the local machine but are excluded from Git.
+# GitHub rejects files > 100 MB without Git LFS; DrugEx *.pkg exceed that limit.
+# =============================================================================
+
+# ----- Python / tooling -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ----- Virtual environments -----
+.venv/
+venv/
+env/
+ENV/
+
+# ----- Secrets / local env -----
+.env
+.env.*
+!.env.example
+
+# ----- IDE / OS -----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ----- Caches & local reproduction scratch -----
+reproduction/tmp/
+reproduction/cache/
+**/nohup*.log
+*.tfevents.*
+**/tb/
+
+# ----- DrugEx large / regenerable artefacts (kept locally) -----
+DrugEx/models/**/*.pkg
+DrugEx/pretrained/**/*.pkg
+DrugEx/pretrained/**/*.vocab
+DrugEx/data/encoded/
+DrugEx/data/raw/
+DrugEx/logs/
+
+# ----- REINVENT4 large checkpoints (kept locally) -----
+Reinvent4/models/**/*.chkpt
+Reinvent4/logs/
+Reinvent4/data/raw/
+
+# ----- Optional local TensorBoard / profiler dumps -----
+**/profiler_traces/

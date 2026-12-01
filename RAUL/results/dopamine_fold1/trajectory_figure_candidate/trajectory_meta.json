@@ -1,0 +1,29 @@
+{
+  "dataset": "Dopamine",
+  "fold": 1,
+  "lead_smiles": "COc1ccccc1N1CCN(CCCCNC(=O)c2ccc(CCF)cc2)CC1",
+  "n_modifications": 4,
+  "U_monotonic_nondecreasing": true,
+  "policy_file": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold1/last_policy.pth",
+  "checkpoint": "last",
+  "pick": "argmax_masked_logits",
+  "filters": {
+    "hard": [
+      "aromatic_nitro",
+      "aromatic_amine_primary",
+      "nitrosamine",
+      "epoxide",
+      "aziridine",
+      "hydrazine",
+      "quinone"
+    ],
+    "final_concern": [
+      "aryl_iodide",
+      "aryl_bromide",
+      "michael_acrylamide",
+      "nitro_any"
+    ]
+  },
+  "mid_concern_count": 0,
+  "disclaimer": "Heuristic SMARTS filters only \u2014 not a regulatory carcinogenicity assessment."
+}

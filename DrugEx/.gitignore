@@ -1,0 +1,9 @@
+# artefatos grandes / regeneráveis (GitHub bloqueia >100MB)
+pretrained/
+models/
+data/encoded/
+data/raw/
+logs/
+**/__pycache__/
+*.pyc
+.pytest_cache/

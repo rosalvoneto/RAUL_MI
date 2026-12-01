@@ -1,0 +1,17 @@
+name: drugex
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - rdkit
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - tqdm
+  - pyyaml
+  - pip
+  - pip:
+      - --index-url https://download.pytorch.org/whl/cpu
+      - torch
+      - git+https://github.com/CDDLeiden/DrugEx.git@master

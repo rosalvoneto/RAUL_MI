@@ -1,0 +1,5 @@
+run_id=zinc_fold5
+trn_src=/home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold5.csv
+tst_src=/home/cobra/Git/RLDeNovo/dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold5.csv
+n_trn=160
+n_tst=38

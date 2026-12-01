@@ -1,0 +1,23 @@
+{
+  "objective": "LogP[2,3] QED>=0.75 Tan>=0.70 SA<=4",
+  "obs_dim": 77,
+  "max_actions": 64,
+  "hidden_sizes": [
+    512,
+    256
+  ],
+  "max_steps": 10,
+  "gamma": 0.9,
+  "step_cost": 0.1,
+  "success_bonus": 2.0,
+  "use_action_mask": true,
+  "mask_tag": "Masked",
+  "n_train": 160,
+  "n_test": 20,
+  "vector_env": "DummyVectorEnv",
+  "train_csv": "datasets/dopamine/Dopamine_TRN_fold1.csv",
+  "test_csv": "datasets/dopamine/Dopamine_TST_fold1.csv",
+  "best_policy_path": "/home/cobra/Git/RAUL_MI/reproduction/dopamine_fold1/retrain/raul/best_policy.pth",
+  "tensorboard_dir": "/home/cobra/Git/RAUL_MI/reproduction/dopamine_fold1/retrain/raul/tb",
+  "epoch_metrics_csv": "/home/cobra/Git/RAUL_MI/reproduction/dopamine_fold1/retrain/raul/epoch_metrics.csv"
+}

@@ -1,0 +1,45 @@
+========================================================================
+RAUL — PPO vs Greedy(slot0) vs Random | multi-property success
+========================================================================
+checkpoint = last | tag = LAST
+use_action_mask = True (Masked)
+policy   = /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold2/last_policy.pth
+test_csv = dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold2.csv | n_eval = 38 | max_steps = 10
+
+RAUL_PPO       success: 17/38 = 44.74%  (83.6s)
+GREEDY_slot0   success: 18/38 = 47.37%  (32.4s)
+RANDOM         success: 4/38 = 10.53%  (115.4s)
+
+CSV:    /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold2/eval_results_LAST.csv
+Report: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold2/eval_report_LAST.txt
+
+eval_report_LAST.txt
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property
+Checkpoint: LAST (last)
+use_action_mask: True (Masked)
+Success: LogP∈[2,3] ∧ QED≥0.75 ∧ Tan≥0.70 ∧ SA≤4.0
+========================================================================
+
+policy_file = /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold2/last_policy.pth
+test_csv    = dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold2.csv
+n_eval      = 38   max_steps = 10   MAX_ACTIONS = 64
+
+SUCCESS RATE (held-out TST):
+  RAUL/PPO (learned)         : 17/38 = 44.74%
+  Ceiling Greedy-slot0       : 18/38 = 47.37%
+  Floor   Random (masked)    : 4/38 = 10.53%
+
+  PPO − Random : +34.21 pp
+  Ceiling − PPO: +2.63 pp
+  PPO / Ceiling: 94.4%
+
+FINAL PROPERTIES — RAUL/PPO:
+  LogP OK : 92.1%
+  QED OK  : 73.7%
+  Tan OK  : 47.4%
+  SA OK   : 68.4%
+  steps/mol: mean=6.08
+
+========================================================================
+

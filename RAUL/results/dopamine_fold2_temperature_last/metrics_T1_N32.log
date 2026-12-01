@@ -1,0 +1,49 @@
+============================================================
+candidates_csv = RAUL/results/dopamine_fold2_temperature_last/raw_candidates_T1_N32.csv
+train_csv      = dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold2.csv (n_canonical=160)
+n_analogs      = 40
+============================================================
+Métricas agregadas (média ± desvio sobre os análogos do TST)
+------------------------------------------------------------
+n_analogs                 = 40
+critério C1+SA            = LogP∈[2.0,3.0] ∧ QED≥0.75 ∧ Tan≥0.7 ∧ SA≤4.0
+sucesso sem Tan           = LogP∈[2.0,3.0] ∧ QED≥0.75 ∧ SA≤4.0
+best utility (produto)    = m_logp=1.0 m_sa=2.0
+
+--- 5 métricas originais ---
+success_rate         = 0.5734 ± 0.4930  (n_def=40)
+validity             = 1.0000 ± 0.0000  (n_def=40)
+uniqueness           = 0.0922 ± 0.1607  (n_def=40)
+novelty              = 1.0000 ± 0.0000  (n_def=40)
+internal_diversity   = 0.4295 ± 0.1090  (n_def=16)
+
+pooled_success_rate  = 0.5734 (734/1280 candidatos)
+analogs_with_success = 23/40
+
+--- Modo A: OK por propriedade / sucesso sem Tan (sobre N) ---
+logp_ok_rate         = 0.8977 ± 0.2778  (n_def=40)
+qed_ok_rate          = 0.6055 ± 0.4819  (n_def=40)
+tanimoto_ok_rate     = 0.6781 ± 0.4608  (n_def=40)
+sa_ok_rate           = 0.9844 ± 0.0927  (n_def=40)
+success_no_tan_rate  = 0.6039 ± 0.4808  (n_def=40)
+
+pooled_logp_ok_rate         = 0.8977 (1149/1280)
+pooled_qed_ok_rate          = 0.6055 (775/1280)
+pooled_tanimoto_ok_rate     = 0.6781 (868/1280)
+pooled_sa_ok_rate           = 0.9844 (1260/1280)
+pooled_success_no_tan_rate  = 0.6039 (773/1280)
+analogs_with_success_no_tan = 29/40
+
+--- Modo B: best por utilidade conjunta (produto) ---
+best_utility         = 0.8857 ± 0.2283  (n_def=40)
+best_logp_ok         = 0.9250  (fração; n_def=40)
+best_qed_ok          = 0.6750  (fração; n_def=40)
+best_tanimoto_ok     = 0.6750  (fração; n_def=40)
+best_sa_ok           = 1.0000  (fração; n_def=40)
+best_success         = 0.5750  (fração; n_def=40)
+best_success_no_tan  = 0.6750  (fração; n_def=40)
+analogs_best_success         = 23/40
+analogs_best_success_no_tan  = 27/40
+
+per_analog CSV : RAUL/results/dopamine_fold2_temperature_last/metrics_T1_N32_per_analog.csv
+summary JSON   : RAUL/results/dopamine_fold2_temperature_last/metrics_T1_N32_summary.json

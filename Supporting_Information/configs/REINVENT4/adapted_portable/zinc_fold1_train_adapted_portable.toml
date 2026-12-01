@@ -1,0 +1,74 @@
+# ADAPTED PORTABLE EXAMPLE — NOT the original run configuration.
+# Changes relative to the original TOML: absolute paths only.
+# Scientific/training parameters are unchanged.
+# Replace placeholders before use:
+#   <RLDeNovo_ROOT>     -> path to the RLDeNovo repository clone
+#   <REINVENT4_INSTALL> -> path to the REINVENT4 software install (priors/)
+# Dataset / fold / software: see filename and README.md (REINVENT 4.7.15).
+#
+# Auto-gerado por scripts/01_write_configs.py
+# prior/agent apontam para a instalação externa REINVENT4 (não copiados)
+run_type = "staged_learning"
+device = "cpu"
+tb_logdir = "<RLDeNovo_ROOT>/Reinvent4/logs/tb_zinc_fold1"
+json_out_config = "<RLDeNovo_ROOT>/Reinvent4/configs/zinc_fold1_train.json"
+
+[parameters]
+summary_csv_prefix = "<RLDeNovo_ROOT>/Reinvent4/results/zinc_fold1/train"
+use_checkpoint = false
+purge_memories = true
+prior_file = "<REINVENT4_INSTALL>/priors/mol2mol_medium_similarity.prior"
+agent_file = "<REINVENT4_INSTALL>/priors/mol2mol_medium_similarity.prior"
+smiles_file = "<RLDeNovo_ROOT>/Reinvent4/data/raw/zinc_fold1_TRN_seeds.smi"
+sample_strategy = "multinomial"
+distance_threshold = 100
+batch_size = 2
+unique_sequences = true
+randomize_smiles = false
+
+[learning_strategy]
+type = "dap"
+sigma = 128.0
+rate = 0.0001
+
+[diversity_filter]
+type = "PenalizeSameSmiles"
+penalty_multiplier = 0.5
+
+[[stage]]
+chkpt_file = "<RLDeNovo_ROOT>/Reinvent4/models/zinc_fold1_mol2mol_RL.chkpt"
+termination = "simple"
+max_score = 0.99
+min_steps = 5
+max_steps = 100
+
+[stage.scoring]
+type = "geometric_mean"
+
+[[stage.scoring.component]]
+[stage.scoring.component.SlogP]
+[[stage.scoring.component.SlogP.endpoint]]
+name = "logp_alvo"
+weight = 1.0
+transform.type = "double_sigmoid"
+transform.low = 2.0
+transform.high = 3.0
+transform.coef_div = 100.0
+transform.coef_si = 150.0
+transform.coef_se = 150.0
+
+[[stage.scoring.component]]
+[stage.scoring.component.QED]
+[[stage.scoring.component.QED.endpoint]]
+name = "qed"
+weight = 1.0
+
+[[stage.scoring.component]]
+[stage.scoring.component.SAScore]
+[[stage.scoring.component.SAScore.endpoint]]
+name = "sa"
+weight = 1.0
+transform.type = "reverse_sigmoid"
+transform.high = 4.0
+transform.low = 1.0
+transform.k = 0.5

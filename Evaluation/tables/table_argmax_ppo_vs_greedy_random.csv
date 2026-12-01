@@ -1,0 +1,11 @@
+dataset,fold,n_eval,raul_argmax_ok,raul_argmax_rate,greedy_ok,greedy_rate,random_ok,random_rate,source
+Zinc,1,38,16,0.4211,16,0.4211,2,0.0526,RAUL/results/zinc_small_fold1/eval_report_ARGMAX.txt
+Zinc,2,38,18,0.47369999999999995,18,0.47369999999999995,4,0.10529999999999999,RAUL/results/zinc_small_fold2/eval_report_ARGMAX.txt
+Zinc,3,38,26,0.6842,26,0.6842,5,0.1316,RAUL/results/zinc_small_fold3/eval_report_ARGMAX.txt
+Zinc,4,38,24,0.6315999999999999,25,0.6579,5,0.1316,RAUL/results/zinc_small_fold4/eval_report_ARGMAX.txt
+Zinc,5,38,22,0.5789,22,0.5789,0,0.0,RAUL/results/zinc_small_fold5/eval_report_ARGMAX.txt
+Dopamine,1,40,25,0.625,25,0.625,3,0.075,RAUL/results/dopamine_fold1/eval_report_ARGMAX.txt
+Dopamine,2,40,23,0.575,23,0.575,2,0.05,RAUL/results/dopamine_fold2/eval_report_ARGMAX.txt
+Dopamine,3,40,25,0.625,25,0.625,2,0.05,RAUL/results/dopamine_fold3/eval_report_ARGMAX.txt
+Dopamine,4,40,17,0.425,17,0.425,5,0.125,RAUL/results/dopamine_fold4/eval_report_ARGMAX.txt
+Dopamine,5,40,17,0.425,17,0.425,1,0.025,RAUL/results/dopamine_fold5/eval_report_ARGMAX.txt

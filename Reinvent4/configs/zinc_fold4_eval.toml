@@ -1,0 +1,14 @@
+# Auto-gerado — sampling Mol2Mol por lead (TST)
+run_type = "sampling"
+device = "cpu"
+json_out_config = "/home/cobra/Git/RAUL_MI/Reinvent4/configs/zinc_fold4_eval.json"
+
+[parameters]
+model_file = "/home/cobra/Git/RAUL_MI/Reinvent4/models/zinc_fold4_mol2mol_RL.chkpt"
+smiles_file = "/home/cobra/Git/RAUL_MI/Reinvent4/data/raw/zinc_fold4_TST.smi"
+sample_strategy = "multinomial"
+temperature = 1.0
+num_smiles = 32
+unique_molecules = true
+randomize_smiles = false
+output_file = "/home/cobra/Git/RAUL_MI/Reinvent4/results/zinc_fold4/generated_raw.csv"

@@ -1,0 +1,64 @@
+# Hiperparâmetros do baseline DrugEx C1+SA (sob DrugEx/ apenas).
+# Scripts leem este arquivo; CLI (--epochs etc.) sobrescreve o valor correspondente.
+# Override de caminho: --config /caminho/custom.yaml  ou  DRUGEX_CONFIG=...
+
+seed: 42
+n_proc: 1
+omp_threads: 2
+
+criteria:
+  logp_min: 2.0
+  logp_max: 3.0
+  qed: 0.75
+  tanimoto: 0.70
+  sa_max: 4.0
+
+rnn:
+  preprocess:
+    test_split: 0.1
+  finetune:
+    epochs: 30
+    batch_size: 32
+    patience: 10
+    lr: 1.0e-4
+  reinforce:
+    epochs: 40
+    min_epochs: 5
+    patience: 15
+    batch_size: 32
+    n_samples: 256
+    epsilon: 0.1
+  eval:
+    n_pool: 500
+    batch_size: 32
+
+graph:
+  preprocess:
+    test_split: 0.1
+    n_frags: 4
+  finetune:
+    epochs: 20
+    batch_size: 16
+    patience: 8
+  reinforce:
+    epochs: 30
+    min_epochs: 5
+    patience: 12
+    batch_size: 16
+    n_samples: 128
+    epsilon: 0.1
+  eval:
+    frag_mode: murcko
+    n_per_lead: 32
+    batch_size: 8
+    gen_timeout_s: 30
+    lead_timeout_s: 60
+    eval_timeout_s: 900
+  watchdog:
+    # Tempo de parede por estágio (kill -TERM depois kill -KILL). Healthy: FT ~5.5 min, RL ~3 min, eval ~2.5 min.
+    preprocess_s: 180
+    ft_s: 900
+    rl_s: 720
+    eval_s: 960
+    plot_s: 60
+    stall_s: 90

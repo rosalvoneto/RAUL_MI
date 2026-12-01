@@ -1,0 +1,49 @@
+============================================================
+candidates_csv = RAUL/results/zinc_small_fold2_temperature_last/raw_candidates_T1_N32.csv
+train_csv      = dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold2.csv (n_canonical=160)
+n_analogs      = 38
+============================================================
+Métricas agregadas (média ± desvio sobre os análogos do TST)
+------------------------------------------------------------
+n_analogs                 = 38
+critério C1+SA            = LogP∈[2.0,3.0] ∧ QED≥0.75 ∧ Tan≥0.7 ∧ SA≤4.0
+sucesso sem Tan           = LogP∈[2.0,3.0] ∧ QED≥0.75 ∧ SA≤4.0
+best utility (produto)    = m_logp=1.0 m_sa=2.0
+
+--- 5 métricas originais ---
+success_rate         = 0.4572 ± 0.4891  (n_def=38)
+validity             = 1.0000 ± 0.0000  (n_def=38)
+uniqueness           = 0.2590 ± 0.2070  (n_def=38)
+novelty              = 1.0000 ± 0.0000  (n_def=38)
+internal_diversity   = 0.4051 ± 0.1384  (n_def=32)
+
+pooled_success_rate  = 0.4572 (556/1216 candidatos)
+analogs_with_success = 18/38
+
+--- Modo A: OK por propriedade / sucesso sem Tan (sobre N) ---
+logp_ok_rate         = 0.9400 ± 0.1646  (n_def=38)
+qed_ok_rate          = 0.7368 ± 0.3483  (n_def=38)
+tanimoto_ok_rate     = 0.4877 ± 0.4750  (n_def=38)
+sa_ok_rate           = 0.7590 ± 0.3320  (n_def=38)
+success_no_tan_rate  = 0.5814 ± 0.4285  (n_def=38)
+
+pooled_logp_ok_rate         = 0.9400 (1143/1216)
+pooled_qed_ok_rate          = 0.7368 (896/1216)
+pooled_tanimoto_ok_rate     = 0.4877 (593/1216)
+pooled_sa_ok_rate           = 0.7590 (923/1216)
+pooled_success_no_tan_rate  = 0.5814 (707/1216)
+analogs_with_success_no_tan = 32/38
+
+--- Modo B: best por utilidade conjunta (produto) ---
+best_utility         = 0.9320 ± 0.0896  (n_def=38)
+best_logp_ok         = 0.9737  (fração; n_def=38)
+best_qed_ok          = 0.7632  (fração; n_def=38)
+best_tanimoto_ok     = 0.6053  (fração; n_def=38)
+best_sa_ok           = 0.8158  (fração; n_def=38)
+best_success         = 0.4737  (fração; n_def=38)
+best_success_no_tan  = 0.6316  (fração; n_def=38)
+analogs_best_success         = 18/38
+analogs_best_success_no_tan  = 24/38
+
+per_analog CSV : RAUL/results/zinc_small_fold2_temperature_last/metrics_T1_N32_per_analog.csv
+summary JSON   : RAUL/results/zinc_small_fold2_temperature_last/metrics_T1_N32_summary.json

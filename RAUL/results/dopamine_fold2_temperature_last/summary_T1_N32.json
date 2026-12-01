@@ -1,0 +1,17 @@
+{
+  "tag": "T1_N32",
+  "policy_file": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold2/last_policy.pth",
+  "use_action_mask": true,
+  "temperature": 1.0,
+  "n_samples": 32,
+  "horizon": 10,
+  "seed": 12345,
+  "n_test": 40,
+  "train_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold2.csv",
+  "elapsed_seconds": 1182.3934046880004,
+  "sanity": {
+    "mean_agreement_with_argmax": 0.92890625,
+    "argmax_analogs_with_success": 23
+  },
+  "raw_candidates_csv": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold2_temperature_last/raw_candidates_T1_N32.csv"
+}

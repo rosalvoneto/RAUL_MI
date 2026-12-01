@@ -1,0 +1,110 @@
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property (LogP∧QED∧Tan∧SA≤4)
+========================================================================
+device=cpu | train_envs=160 test_envs=20 | vector=DummyVectorEnv (serial)
+train_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold4.csv
+test_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold4.csv
+MAX_ACTIONS=64 OBS_DIM=77 max_steps=10
+use_action_mask=True (Masked)
+buffer=8000 step_per_collect=800 step_per_epoch=1600 max_epoch=12 batch=256 repeat=4 episode_per_test=20
+TensorBoard: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/tb | epoch CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv
+EPOCH_END 0 env_step=0
+Pre-train: test_reward: -1.066594 ± 0.837877, best_reward: -1.066594 ± 0.837877 in #pre_train
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 21:22:41
+Epoch #1:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 1 env_step=0
+Epoch #1:  50%|#####     | 800/1600 [04:11<04:11,  3.19it/s]Epoch #1:  50%|#####     | 800/1600 [04:12<04:11,  3.19it/s, env_step=800, len=1, loss=0.053, loss/clip=-0.027, loss/ent=4.117, loss/vf=0.163, n/ep=9, n/st=800, rew=2.20]EPOCH_START 1 env_step=800
+Epoch #1: 100%|##########| 1600/1600 [09:31<00:00,  2.74it/s, env_step=800, len=1, loss=0.053, loss/clip=-0.027, loss/ent=4.117, loss/vf=0.163, n/ep=9, n/st=800, rew=2.20]Epoch #1: 100%|##########| 1600/1600 [09:31<00:00,  2.74it/s, env_step=1600, len=10, loss=0.018, loss/clip=-0.025, loss/ent=4.122, loss/vf=0.091, n/ep=154, n/st=800, rew=-1.27]Epoch #1: 1601it [09:31,  2.74it/s, env_step=1600, len=10, loss=0.018, loss/clip=-0.025, loss/ent=4.122, loss/vf=0.091, n/ep=154, n/st=800, rew=-1.27]                          Epoch #1: 1601it [09:31,  2.80it/s, env_step=1600, len=10, loss=0.018, loss/clip=-0.025, loss/ent=4.122, loss/vf=0.091, n/ep=154, n/st=800, rew=-1.27]
+EPOCH_END 1 env_step=1600
+Epoch #1: test_reward: -0.516111 ± 1.411261, best_reward: -0.516111 ± 1.411261 in #1, train_rew: -1.2711, loss: 0.0181, n/ep: 154, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 21:33:07
+Epoch #1: test_reward: -0.516111 ± 1.411261, best_reward: -0.516111 ± 1.411261 in #1
+Epoch #2:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 2 env_step=1600
+Epoch #2:  50%|#####     | 800/1600 [04:10<04:10,  3.19it/s]Epoch #2:  50%|#####     | 800/1600 [04:11<04:10,  3.19it/s, env_step=2400, len=2, loss=0.060, loss/clip=-0.030, loss/ent=4.034, loss/vf=0.183, n/ep=37, n/st=800, rew=1.66]EPOCH_START 2 env_step=2400
+Epoch #2: 100%|##########| 1600/1600 [09:25<00:00,  2.77it/s, env_step=2400, len=2, loss=0.060, loss/clip=-0.030, loss/ent=4.034, loss/vf=0.183, n/ep=37, n/st=800, rew=1.66]Epoch #2: 100%|##########| 1600/1600 [09:25<00:00,  2.77it/s, env_step=3200, len=9, loss=0.054, loss/clip=-0.028, loss/ent=3.981, loss/vf=0.167, n/ep=139, n/st=800, rew=-1.01]Epoch #2: 1601it [09:25,  2.78it/s, env_step=3200, len=9, loss=0.054, loss/clip=-0.028, loss/ent=3.981, loss/vf=0.167, n/ep=139, n/st=800, rew=-1.01]                          Epoch #2: 1601it [09:25,  2.83it/s, env_step=3200, len=9, loss=0.054, loss/clip=-0.028, loss/ent=3.981, loss/vf=0.167, n/ep=139, n/st=800, rew=-1.01]
+EPOCH_END 2 env_step=3200
+Epoch #2: test_reward: 0.985005 ± 1.568607, best_reward: 0.985005 ± 1.568607 in #2, train_rew: -1.0121, loss: 0.0536, n/ep: 139, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 21:43:03
+Epoch #2: test_reward: 0.985005 ± 1.568607, best_reward: 0.985005 ± 1.568607 in #2
+Epoch #3:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 3 env_step=3200
+Epoch #3:  50%|#####     | 800/1600 [03:48<03:48,  3.51it/s]Epoch #3:  50%|#####     | 800/1600 [03:48<03:48,  3.51it/s, env_step=4000, len=2, loss=0.105, loss/clip=-0.029, loss/ent=3.789, loss/vf=0.273, n/ep=136, n/st=800, rew=1.62]EPOCH_START 3 env_step=4000
+Epoch #3: 100%|##########| 1600/1600 [08:22<00:00,  3.14it/s, env_step=4000, len=2, loss=0.105, loss/clip=-0.029, loss/ent=3.789, loss/vf=0.273, n/ep=136, n/st=800, rew=1.62]Epoch #3: 100%|##########| 1600/1600 [08:22<00:00,  3.14it/s, env_step=4800, len=5, loss=0.114, loss/clip=-0.028, loss/ent=3.653, loss/vf=0.288, n/ep=194, n/st=800, rew=0.57]Epoch #3: 1601it [08:22,  3.19it/s, env_step=4800, len=5, loss=0.114, loss/clip=-0.028, loss/ent=3.653, loss/vf=0.288, n/ep=194, n/st=800, rew=0.57]                          
+EPOCH_END 3 env_step=4800
+Epoch #3: test_reward: 1.235570 ± 1.505915, best_reward: 1.235570 ± 1.505915 in #3, train_rew: 0.5728, loss: 0.1139, n/ep: 194, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 21:51:52
+Epoch #3: test_reward: 1.235570 ± 1.505915, best_reward: 1.235570 ± 1.505915 in #3
+Epoch #4:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 4 env_step=4800
+Epoch #4:  50%|#####     | 800/1600 [03:30<03:30,  3.81it/s]Epoch #4:  50%|#####     | 800/1600 [03:30<03:30,  3.81it/s, env_step=5600, len=2, loss=0.137, loss/clip=-0.027, loss/ent=3.454, loss/vf=0.332, n/ep=202, n/st=800, rew=1.75]EPOCH_START 4 env_step=5600
+Epoch #4: 100%|##########| 1600/1600 [07:23<00:00,  3.58it/s, env_step=5600, len=2, loss=0.137, loss/clip=-0.027, loss/ent=3.454, loss/vf=0.332, n/ep=202, n/st=800, rew=1.75]Epoch #4: 100%|##########| 1600/1600 [07:23<00:00,  3.58it/s, env_step=6400, len=4, loss=0.136, loss/clip=-0.026, loss/ent=3.286, loss/vf=0.327, n/ep=269, n/st=800, rew=1.21]Epoch #4: 1601it [07:23,  3.58it/s, env_step=6400, len=4, loss=0.136, loss/clip=-0.026, loss/ent=3.286, loss/vf=0.327, n/ep=269, n/st=800, rew=1.21]                          Epoch #4: 1601it [07:23,  3.61it/s, env_step=6400, len=4, loss=0.136, loss/clip=-0.026, loss/ent=3.286, loss/vf=0.327, n/ep=269, n/st=800, rew=1.21]
+EPOCH_END 4 env_step=6400
+Epoch #4: test_reward: 1.608979 ± 1.364157, best_reward: 1.608979 ± 1.364157 in #4, train_rew: 1.2079, loss: 0.1357, n/ep: 269, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 21:59:38
+Epoch #4: test_reward: 1.608979 ± 1.364157, best_reward: 1.608979 ± 1.364157 in #4
+Epoch #5:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 5 env_step=6400
+Epoch #5:  50%|#####     | 800/1600 [02:55<02:55,  4.55it/s]Epoch #5:  50%|#####     | 800/1600 [02:55<02:55,  4.55it/s, env_step=7200, len=2, loss=0.150, loss/clip=-0.026, loss/ent=3.037, loss/vf=0.354, n/ep=231, n/st=800, rew=1.95]EPOCH_START 5 env_step=7200
+Epoch #5: 100%|##########| 1600/1600 [06:06<00:00,  4.34it/s, env_step=7200, len=2, loss=0.150, loss/clip=-0.026, loss/ent=3.037, loss/vf=0.354, n/ep=231, n/st=800, rew=1.95]Epoch #5: 100%|##########| 1600/1600 [06:06<00:00,  4.34it/s, env_step=8000, len=3, loss=0.165, loss/clip=-0.025, loss/ent=2.701, loss/vf=0.382, n/ep=333, n/st=800, rew=1.48]Epoch #5: 1601it [06:06,  4.37it/s, env_step=8000, len=3, loss=0.165, loss/clip=-0.025, loss/ent=2.701, loss/vf=0.382, n/ep=333, n/st=800, rew=1.48]                          
+EPOCH_END 5 env_step=8000
+Epoch #5: test_reward: 1.614036 ± 1.281830, best_reward: 1.614036 ± 1.281830 in #5, train_rew: 1.4818, loss: 0.1653, n/ep: 333, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 22:06:04
+Epoch #5: test_reward: 1.614036 ± 1.281830, best_reward: 1.614036 ± 1.281830 in #5
+Epoch #6:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 6 env_step=8000
+Epoch #6:  50%|#####     | 800/1600 [02:14<02:14,  5.93it/s]Epoch #6:  50%|#####     | 800/1600 [02:14<02:14,  5.93it/s, env_step=8800, len=1, loss=0.177, loss/clip=-0.022, loss/ent=2.340, loss/vf=0.401, n/ep=290, n/st=800, rew=2.13]EPOCH_START 6 env_step=8800
+Epoch #6: 100%|##########| 1600/1600 [04:52<00:00,  5.40it/s, env_step=8800, len=1, loss=0.177, loss/clip=-0.022, loss/ent=2.340, loss/vf=0.401, n/ep=290, n/st=800, rew=2.13]Epoch #6: 100%|##########| 1600/1600 [04:52<00:00,  5.40it/s, env_step=9600, len=3, loss=0.182, loss/clip=-0.021, loss/ent=1.962, loss/vf=0.409, n/ep=399, n/st=800, rew=1.69]Epoch #6: 1601it [04:52,  5.48it/s, env_step=9600, len=3, loss=0.182, loss/clip=-0.021, loss/ent=1.962, loss/vf=0.409, n/ep=399, n/st=800, rew=1.69]                          
+EPOCH_END 6 env_step=9600
+Epoch #6: test_reward: 1.913991 ± 1.012443, best_reward: 1.913991 ± 1.012443 in #6, train_rew: 1.6856, loss: 0.1824, n/ep: 399, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 22:11:09
+Epoch #6: test_reward: 1.913991 ± 1.012443, best_reward: 1.913991 ± 1.012443 in #6
+Epoch #7:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 7 env_step=9600
+Epoch #7:  50%|#####     | 800/1600 [01:49<01:49,  7.27it/s]Epoch #7:  50%|#####     | 800/1600 [01:50<01:49,  7.27it/s, env_step=10400, len=1, loss=0.176, loss/clip=-0.018, loss/ent=1.625, loss/vf=0.388, n/ep=348, n/st=800, rew=2.25]EPOCH_START 7 env_step=10400
+Epoch #7: 100%|##########| 1600/1600 [04:06<00:00,  6.36it/s, env_step=10400, len=1, loss=0.176, loss/clip=-0.018, loss/ent=1.625, loss/vf=0.388, n/ep=348, n/st=800, rew=2.25]Epoch #7: 100%|##########| 1600/1600 [04:06<00:00,  6.36it/s, env_step=11200, len=2, loss=0.162, loss/clip=-0.015, loss/ent=1.295, loss/vf=0.356, n/ep=432, n/st=800, rew=1.81]Epoch #7: 1601it [04:06,  6.48it/s, env_step=11200, len=2, loss=0.162, loss/clip=-0.015, loss/ent=1.295, loss/vf=0.356, n/ep=432, n/st=800, rew=1.81]                          
+EPOCH_END 7 env_step=11200
+Epoch #7: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7, train_rew: 1.8080, loss: 0.1621, n/ep: 432, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth às 2026-08-14 22:15:18
+Epoch #7: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7
+Epoch #8:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 8 env_step=11200
+Epoch #8:  50%|#####     | 800/1600 [00:56<00:56, 14.24it/s]Epoch #8:  50%|#####     | 800/1600 [00:56<00:56, 14.24it/s, env_step=12000, len=1, loss=0.156, loss/clip=-0.014, loss/ent=1.024, loss/vf=0.340, n/ep=375, n/st=800, rew=2.27]EPOCH_START 8 env_step=12000
+Epoch #8:  50%|#####     | 800/1600 [01:15<00:56, 14.24it/s, env_step=12000, len=1, loss=0.156, loss/clip=-0.014, loss/ent=1.024, loss/vf=0.340, n/ep=375, n/st=800, rew=2.27]Epoch #8: 100%|##########| 1600/1600 [02:23<00:00, 10.75it/s, env_step=12000, len=1, loss=0.156, loss/clip=-0.014, loss/ent=1.024, loss/vf=0.340, n/ep=375, n/st=800, rew=2.27]Epoch #8: 100%|##########| 1600/1600 [02:23<00:00, 10.75it/s, env_step=12800, len=2, loss=0.146, loss/clip=-0.012, loss/ent=0.784, loss/vf=0.316, n/ep=459, n/st=800, rew=1.89]Epoch #8: 1601it [02:23, 11.16it/s, env_step=12800, len=2, loss=0.146, loss/clip=-0.012, loss/ent=0.784, loss/vf=0.316, n/ep=459, n/st=800, rew=1.89]                          
+EPOCH_END 8 env_step=12800
+Epoch #8: test_reward: 2.070725 ± 0.903609, best_reward: 2.075372 ± 0.889570 in #7, train_rew: 1.8906, loss: 0.1461, n/ep: 459, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Epoch #8: test_reward: 2.070725 ± 0.903609, best_reward: 2.075372 ± 0.889570 in #7
+Epoch #9:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 9 env_step=12800
+Epoch #9:  50%|#####     | 800/1600 [00:43<00:43, 18.23it/s]Epoch #9:  50%|#####     | 800/1600 [00:43<00:43, 18.23it/s, env_step=13600, len=1, loss=0.144, loss/clip=-0.010, loss/ent=0.577, loss/vf=0.309, n/ep=389, n/st=800, rew=2.31]EPOCH_START 9 env_step=13600
+Epoch #9:  50%|#####     | 800/1600 [00:59<00:43, 18.23it/s, env_step=13600, len=1, loss=0.144, loss/clip=-0.010, loss/ent=0.577, loss/vf=0.309, n/ep=389, n/st=800, rew=2.31]Epoch #9: 100%|##########| 1600/1600 [01:41<00:00, 15.41it/s, env_step=13600, len=1, loss=0.144, loss/clip=-0.010, loss/ent=0.577, loss/vf=0.309, n/ep=389, n/st=800, rew=2.31]Epoch #9: 100%|##########| 1600/1600 [01:41<00:00, 15.41it/s, env_step=14400, len=2, loss=0.138, loss/clip=-0.008, loss/ent=0.409, loss/vf=0.292, n/ep=456, n/st=800, rew=1.90]Epoch #9: 1601it [01:41, 15.77it/s, env_step=14400, len=2, loss=0.138, loss/clip=-0.008, loss/ent=0.409, loss/vf=0.292, n/ep=456, n/st=800, rew=1.90]                          
+EPOCH_END 9 env_step=14400
+Epoch #9: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #9, train_rew: 1.9025, loss: 0.1377, n/ep: 456, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Epoch #9: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7
+Epoch #10:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 10 env_step=14400
+Epoch #10:  50%|#####     | 800/1600 [00:30<00:30, 26.13it/s]Epoch #10:  50%|#####     | 800/1600 [00:30<00:30, 26.13it/s, env_step=15200, len=1, loss=0.136, loss/clip=-0.006, loss/ent=0.289, loss/vf=0.283, n/ep=392, n/st=800, rew=2.30]EPOCH_START 10 env_step=15200
+Epoch #10:  50%|#####     | 800/1600 [00:46<00:30, 26.13it/s, env_step=15200, len=1, loss=0.136, loss/clip=-0.006, loss/ent=0.289, loss/vf=0.283, n/ep=392, n/st=800, rew=2.30]Epoch #10: 100%|##########| 1600/1600 [01:08<00:00, 22.78it/s, env_step=15200, len=1, loss=0.136, loss/clip=-0.006, loss/ent=0.289, loss/vf=0.283, n/ep=392, n/st=800, rew=2.30]Epoch #10: 100%|##########| 1600/1600 [01:08<00:00, 22.78it/s, env_step=16000, len=2, loss=0.130, loss/clip=-0.004, loss/ent=0.200, loss/vf=0.269, n/ep=467, n/st=800, rew=1.91]Epoch #10: 1601it [01:08, 23.21it/s, env_step=16000, len=2, loss=0.130, loss/clip=-0.004, loss/ent=0.200, loss/vf=0.269, n/ep=467, n/st=800, rew=1.91]                          
+EPOCH_END 10 env_step=16000
+Epoch #10: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #10, train_rew: 1.9118, loss: 0.1299, n/ep: 467, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Epoch #10: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7
+Epoch #11:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 11 env_step=16000
+Epoch #11:  50%|#####     | 800/1600 [00:26<00:26, 30.61it/s]Epoch #11:  50%|#####     | 800/1600 [00:26<00:26, 30.61it/s, env_step=16800, len=1, loss=0.130, loss/clip=-0.003, loss/ent=0.146, loss/vf=0.266, n/ep=397, n/st=800, rew=2.33]EPOCH_START 11 env_step=16800
+Epoch #11:  50%|#####     | 800/1600 [00:45<00:26, 30.61it/s, env_step=16800, len=1, loss=0.130, loss/clip=-0.003, loss/ent=0.146, loss/vf=0.266, n/ep=397, n/st=800, rew=2.33]Epoch #11: 100%|##########| 1600/1600 [01:02<00:00, 24.86it/s, env_step=16800, len=1, loss=0.130, loss/clip=-0.003, loss/ent=0.146, loss/vf=0.266, n/ep=397, n/st=800, rew=2.33]Epoch #11: 100%|##########| 1600/1600 [01:02<00:00, 24.86it/s, env_step=17600, len=2, loss=0.126, loss/clip=-0.002, loss/ent=0.112, loss/vf=0.256, n/ep=464, n/st=800, rew=1.92]Epoch #11: 1601it [01:02, 25.55it/s, env_step=17600, len=2, loss=0.126, loss/clip=-0.002, loss/ent=0.112, loss/vf=0.256, n/ep=464, n/st=800, rew=1.92]                          
+EPOCH_END 11 env_step=17600
+Epoch #11: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #11, train_rew: 1.9153, loss: 0.1257, n/ep: 464, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Epoch #11: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7
+Epoch #12:   0%|          | 0/1600 [00:00<?, ?it/s]EPOCH_START 12 env_step=17600
+Epoch #12:  50%|#####     | 800/1600 [00:22<00:22, 36.03it/s]Epoch #12:  50%|#####     | 800/1600 [00:22<00:22, 36.03it/s, env_step=18400, len=1, loss=0.124, loss/clip=-0.002, loss/ent=0.094, loss/vf=0.252, n/ep=398, n/st=800, rew=2.32]EPOCH_START 12 env_step=18400
+Epoch #12:  50%|#####     | 800/1600 [00:41<00:22, 36.03it/s, env_step=18400, len=1, loss=0.124, loss/clip=-0.002, loss/ent=0.094, loss/vf=0.252, n/ep=398, n/st=800, rew=2.32]Epoch #12: 100%|##########| 1600/1600 [00:46<00:00, 34.46it/s, env_step=18400, len=1, loss=0.124, loss/clip=-0.002, loss/ent=0.094, loss/vf=0.252, n/ep=398, n/st=800, rew=2.32]Epoch #12: 100%|##########| 1600/1600 [00:46<00:00, 34.46it/s, env_step=19200, len=2, loss=0.121, loss/clip=-0.002, loss/ent=0.073, loss/vf=0.245, n/ep=471, n/st=800, rew=1.92]Epoch #12: 1601it [00:46, 34.64it/s, env_step=19200, len=2, loss=0.121, loss/clip=-0.002, loss/ent=0.073, loss/vf=0.245, n/ep=471, n/st=800, rew=1.92]                          
+EPOCH_END 12 env_step=19200
+Epoch #12: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #12, train_rew: 1.9202, loss: 0.1210, n/ep: 471, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/epoch_metrics.csv)
+Epoch #12: test_reward: 2.075372 ± 0.889570, best_reward: 2.075372 ± 0.889570 in #7
+------------------------------------------------------------------------
+Training finished in 3654.8s
+best_reward=2.0754
+best policy: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/best_policy.pth
+TensorBoard logdir: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/tb

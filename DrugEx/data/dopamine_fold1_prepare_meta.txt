@@ -1,0 +1,5 @@
+run_id=dopamine_fold1
+trn_src=/home/cobra/Git/RLDeNovo/dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold1.csv
+tst_src=/home/cobra/Git/RLDeNovo/dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold1.csv
+n_trn=160
+n_tst=40

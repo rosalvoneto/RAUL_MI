@@ -1,0 +1,17 @@
+{
+  "tag": "T1_N32",
+  "policy_file": "/home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/last_policy.pth",
+  "use_action_mask": true,
+  "temperature": 1.0,
+  "n_samples": 32,
+  "horizon": 10,
+  "seed": 12345,
+  "n_test": 38,
+  "train_csv": "dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold4.csv",
+  "elapsed_seconds": 194.57226243599962,
+  "sanity": {
+    "mean_agreement_with_argmax": 0.9728618421052632,
+    "argmax_analogs_with_success": 24
+  },
+  "raw_candidates_csv": "/home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4_temperature_last/raw_candidates_T1_N32.csv"
+}

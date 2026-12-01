@@ -1,0 +1,27 @@
+========================================================================
+RAUL — Temperature-based stochastic generation (multi-property)
+========================================================================
+policy       = /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4/last_policy.pth
+mask         = True (Masked)
+test_csv     = dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold4.csv | n_test = 38
+n_samples    = 32 | temperature = 1.0 | horizon = 10 | seed = 12345
+
+  [5/38] agreement parcial=0.994
+  [10/38] agreement parcial=0.997
+  [15/38] agreement parcial=0.992
+  [20/38] agreement parcial=0.992
+  [25/38] agreement parcial=0.981
+  [30/38] agreement parcial=0.975
+  [35/38] agreement parcial=0.971
+  [38/38] agreement parcial=0.973
+
+------------------------------------------------------------------------
+elapsed = 194.6s
+mean agreement with argmax   = 0.9729
+analogs_with_success (argmax) = 24/38
+raw candidates CSV = /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4_temperature_last/raw_candidates_T1_N32.csv
+Compute the 5 generation metrics with:
+  python -m Evaluation.shared_generation_metrics \
+    --candidates_csv /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4_temperature_last/raw_candidates_T1_N32.csv \
+    --train_csv dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold4.csv \
+    --output_dir /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold4_temperature_last --output_prefix metrics_T1_N32

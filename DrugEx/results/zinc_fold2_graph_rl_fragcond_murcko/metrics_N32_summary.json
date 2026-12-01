@@ -1,0 +1,109 @@
+{
+  "n_analogs": 35,
+  "criterion": {
+    "logp_min": 2.0,
+    "logp_max": 3.0,
+    "qed_threshold": 0.75,
+    "tanimoto_threshold": 0.7,
+    "sa_max": 4.0,
+    "m_logp": 1.0,
+    "m_sa": 2.0,
+    "utility_form": "product"
+  },
+  "success_rate": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n_defined": 35
+  },
+  "validity": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n_defined": 35
+  },
+  "uniqueness": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n_defined": 35
+  },
+  "novelty": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n_defined": 35
+  },
+  "internal_diversity": {
+    "mean": 0.7782833563213746,
+    "std": 0.0920047301711765,
+    "n_defined": 35
+  },
+  "logp_ok_rate": {
+    "mean": 0.33125,
+    "std": 0.11863246062644792,
+    "n_defined": 35
+  },
+  "qed_ok_rate": {
+    "mean": 0.5232142857142857,
+    "std": 0.21304327312658758,
+    "n_defined": 35
+  },
+  "tanimoto_ok_rate": {
+    "mean": 0.0008928571428571428,
+    "std": 0.005206207048969019,
+    "n_defined": 35
+  },
+  "sa_ok_rate": {
+    "mean": 0.80625,
+    "std": 0.24986603553561598,
+    "n_defined": 35
+  },
+  "success_no_tan_rate": {
+    "mean": 0.17857142857142858,
+    "std": 0.13058321883311166,
+    "n_defined": 35
+  },
+  "pooled_success_rate": 0.0,
+  "total_candidates": 1120,
+  "total_success": 0,
+  "analogs_with_success": 0,
+  "pooled_logp_ok_rate": 0.33125,
+  "total_logp_ok": 371,
+  "pooled_qed_ok_rate": 0.5232142857142857,
+  "total_qed_ok": 586,
+  "pooled_tanimoto_ok_rate": 0.0008928571428571428,
+  "total_tanimoto_ok": 1,
+  "pooled_sa_ok_rate": 0.80625,
+  "total_sa_ok": 903,
+  "pooled_success_no_tan_rate": 0.17857142857142858,
+  "total_success_no_tan": 200,
+  "analogs_with_success_no_tan": 33,
+  "best_logp_ok": {
+    "mean": 0.8,
+    "n_defined": 35
+  },
+  "best_qed_ok": {
+    "mean": 0.6857142857142857,
+    "n_defined": 35
+  },
+  "best_tanimoto_ok": {
+    "mean": 0.0,
+    "n_defined": 35
+  },
+  "best_sa_ok": {
+    "mean": 0.9428571428571428,
+    "n_defined": 35
+  },
+  "best_success": {
+    "mean": 0.0,
+    "n_defined": 35
+  },
+  "best_success_no_tan": {
+    "mean": 0.5142857142857142,
+    "n_defined": 35
+  },
+  "best_utility": {
+    "mean": 0.3502814784659695,
+    "std": 0.10876062544161094,
+    "n_defined": 35
+  },
+  "analogs_best_success": 0,
+  "analogs_best_success_no_tan": 18
+}

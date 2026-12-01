@@ -1,0 +1,9 @@
+{
+  "label": "canonical_vs_retrain_GREEDY",
+  "n": 40,
+  "success_a": 25,
+  "success_b": 25,
+  "n_diff_rows": 0,
+  "diffs_sample": [],
+  "status": "EXACT"
+}

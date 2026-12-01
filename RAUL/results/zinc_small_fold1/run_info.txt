@@ -1,0 +1,49 @@
+RAUL Etapa 4 acceptance — Zinc Small fold1 (Masked PPO)
+========================================================
+Generated: 2026-08-11
+
+Git
+---
+git_hash (full):  9ae7f0fe031d32893199ffdd9149ec4b69619173
+git_hash (short): 9ae7f0f
+git_branch:       main
+
+Train
+-----
+command: python -m RAUL.train \
+  --train_csv dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold1.csv \
+  --test_csv  dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold1.csv \
+  --seed 42 --use_action_mask \
+  --output_dir RAUL/results/zinc_small_fold1
+use_action_mask: True (Masked)
+max_epoch: 12
+Training finished in: 4449.0s (~74.2 min)
+
+best_reward snapshot:
+  train.log (rounded): best_reward=0.1607
+  epoch_metrics.csv:   best_reward=0.160653 @ best_epoch=10
+  reference:           ~0.1607 @ epoch 10; original logged 0.160653
+  match: PASS
+
+Eval (checkpoint=last, seed=123)
+--------------------------------
+command: python -m RAUL.evaluate \
+  --run_dir RAUL/results/zinc_small_fold1 \
+  --test_csv dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold1.csv \
+  --checkpoint last --seed 123
+
+                 observed    reference   match
+RAUL/PPO         16/38       16/38       PASS
+GREEDY_slot0     16/38       16/38       PASS
+RANDOM           2/38        2/38        PASS
+
+rates: PPO 42.11% | Greedy 42.11% | Random 5.26%
+
+Artifacts
+---------
+best_policy.pth, last_policy.pth
+epoch_metrics.csv, train.log, console.log
+eval_results_LAST.csv, eval_report_LAST.txt
+train_reward.png (optional plot)
+
+Verdict: PASS

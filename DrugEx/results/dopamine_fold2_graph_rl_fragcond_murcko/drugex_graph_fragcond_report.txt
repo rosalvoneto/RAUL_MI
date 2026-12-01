@@ -1,0 +1,32 @@
+========================================================================
+DrugEx Graph — eval fragment-conditioned × C1+SA  run_id=dopamine_fold2
+Sucesso: LogP∈[2,3] ∧ QED≥0.75 ∧ Tan≥0.70 ∧ SA≤4.0
+========================================================================
+
+model       = /home/cobra/Git/RLDeNovo/DrugEx/models/dopamine_fold2_graph_RL.pkg
+tag         = rl
+frag_mode   = murcko
+test_csv    = /home/cobra/Git/RLDeNovo/dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold2.csv
+n_leads     = 40
+n_per_lead  = 32
+device      = cuda:NVIDIA GeForce RTX 4050 Laptop GPU
+seed        = 42
+config      = /home/cobra/Git/RLDeNovo/DrugEx/config.yaml
+timeouts    = gen 30s / lead 60s / eval 900s
+
+TAXA C1+SA:
+  Identity : 0/40 = 0.00%
+  Graph best-of-N/lead : 0/40 = 0.00%
+
+PROPRIEDADES (best-of-N):
+  LogP OK : 25.0%
+  QED OK  : 37.5%
+  Tan OK  : 0.0%
+  SA OK   : 47.5%
+  joint LogP∧QED∧SA (sem Tan): 7/40 = 17.5%
+
+TEMPO parede: 706.3s (11.77 min)
+
+NOTA: Similaridade entra via condicionamento (lead≈Mol2Mol; fallback murcko/brics).
+Tan≥0.70 continua critério de eval vs lead; não é reward explícito no RL.
+========================================================================

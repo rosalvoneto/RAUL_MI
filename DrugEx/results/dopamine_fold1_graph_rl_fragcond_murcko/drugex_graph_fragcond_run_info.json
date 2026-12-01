@@ -1,0 +1,40 @@
+{
+  "run_id": "dopamine_fold1",
+  "config": "/home/cobra/Git/RLDeNovo/DrugEx/config.yaml",
+  "model": "/home/cobra/Git/RLDeNovo/DrugEx/models/dopamine_fold1_graph_RL.pkg",
+  "tag": "rl",
+  "frag_mode": "murcko",
+  "tst": "/home/cobra/Git/RLDeNovo/dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold1.csv",
+  "n_leads": 40,
+  "n_per_lead": 32,
+  "device": "cuda:NVIDIA GeForce RTX 4050 Laptop GPU",
+  "wall_seconds": 146.68738842010498,
+  "identity_summary": {
+    "n": 40.0,
+    "success_rate": 0.0,
+    "logp_ok_rate": 0.0,
+    "qed_ok_rate": 0.225,
+    "tan_ok_rate": 1.0,
+    "sa_ok_rate": 1.0
+  },
+  "graph_summary": {
+    "n": 40.0,
+    "success_rate": 0.0,
+    "logp_ok_rate": 0.35,
+    "qed_ok_rate": 0.225,
+    "tan_ok_rate": 0.1,
+    "sa_ok_rate": 0.825
+  },
+  "joint3_count": 6,
+  "n_candidates_export": 1056,
+  "generated_candidates_csv": "/home/cobra/Git/RLDeNovo/DrugEx/results/dopamine_fold1_graph_rl_fragcond_murcko/generated_candidates.csv",
+  "criteria": {
+    "logp": [
+      2.0,
+      3.0
+    ],
+    "qed": 0.75,
+    "tanimoto": 0.7,
+    "sa_max": 4.0
+  }
+}

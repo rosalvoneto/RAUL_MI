@@ -1,0 +1,85 @@
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property (LogP∧QED∧Tan∧SA≤4)
+========================================================================
+device=cpu | train_envs=160 test_envs=20 | vector=DummyVectorEnv (serial)
+train_csv=dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold4.csv
+test_csv=dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold4.csv
+MAX_ACTIONS=64 OBS_DIM=77 max_steps=10
+use_action_mask=True (Masked)
+buffer=8000 step_per_collect=800 step_per_epoch=1600 max_epoch=12 batch=256 repeat=4 episode_per_test=20
+TensorBoard: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/tb | epoch CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv
+EPOCH_END 0 env_step=0
+Pre-train: test_reward: -0.748174 ± 0.691683, best_reward: -0.748174 ± 0.691683 in #pre_train
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 07:00:27
+EPOCH_START 1 env_step=0
+EPOCH_START 1 env_step=800
+EPOCH_END 1 env_step=1600
+Epoch #1: test_reward: -0.011024 ± 1.257083, best_reward: -0.011024 ± 1.257083 in #1, train_rew: -0.9758, loss: 0.0213, n/ep: 175, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 07:29:10
+EPOCH_START 2 env_step=1600
+EPOCH_START 2 env_step=2400
+EPOCH_END 2 env_step=3200
+Epoch #2: test_reward: 0.161024 ± 1.251004, best_reward: 0.161024 ± 1.251004 in #2, train_rew: -0.7771, loss: 0.0396, n/ep: 163, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 07:56:40
+EPOCH_START 3 env_step=3200
+EPOCH_START 3 env_step=4000
+EPOCH_END 3 env_step=4800
+Epoch #3: test_reward: 0.596608 ± 1.328738, best_reward: 0.596608 ± 1.328738 in #3, train_rew: 0.0830, loss: 0.0778, n/ep: 198, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 08:22:31
+EPOCH_START 4 env_step=4800
+EPOCH_START 4 env_step=5600
+EPOCH_END 4 env_step=6400
+Epoch #4: test_reward: 0.611400 ± 1.258233, best_reward: 0.611400 ± 1.258233 in #4, train_rew: 0.6381, loss: 0.0976, n/ep: 230, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 08:46:19
+EPOCH_START 5 env_step=6400
+EPOCH_START 5 env_step=7200
+EPOCH_END 5 env_step=8000
+Epoch #5: test_reward: 0.541691 ± 1.288786, best_reward: 0.611400 ± 1.258233 in #4, train_rew: 0.9820, loss: 0.1177, n/ep: 275, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+EPOCH_START 6 env_step=8000
+EPOCH_START 6 env_step=8800
+EPOCH_END 6 env_step=9600
+Epoch #6: test_reward: 0.583404 ± 1.255011, best_reward: 0.611400 ± 1.258233 in #4, train_rew: 1.3162, loss: 0.1396, n/ep: 323, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+EPOCH_START 7 env_step=9600
+EPOCH_START 7 env_step=10400
+EPOCH_END 7 env_step=11200
+Epoch #7: test_reward: 0.596197 ± 1.239044, best_reward: 0.611400 ± 1.258233 in #4, train_rew: 1.4136, loss: 0.1457, n/ep: 337, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+EPOCH_START 8 env_step=11200
+EPOCH_START 8 env_step=12000
+EPOCH_END 8 env_step=12800
+Epoch #8: test_reward: 0.643911 ± 1.204703, best_reward: 0.643911 ± 1.204703 in #8, train_rew: 1.5243, loss: 0.1465, n/ep: 372, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 09:50:02
+EPOCH_START 9 env_step=12800
+EPOCH_START 9 env_step=13600
+EPOCH_END 9 env_step=14400
+Epoch #9: test_reward: 0.642802 ± 1.206964, best_reward: 0.643911 ± 1.204703 in #8, train_rew: 1.5869, loss: 0.1477, n/ep: 383, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+EPOCH_START 10 env_step=14400
+EPOCH_START 10 env_step=15200
+EPOCH_END 10 env_step=16000
+Epoch #10: test_reward: 0.664065 ± 1.189628, best_reward: 0.664065 ± 1.189628 in #10, train_rew: 1.6067, loss: 0.1405, n/ep: 384, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth às 2026-08-14 10:02:43
+EPOCH_START 11 env_step=16000
+EPOCH_START 11 env_step=16800
+EPOCH_END 11 env_step=17600
+Epoch #11: test_reward: 0.648689 ± 1.201732, best_reward: 0.664065 ± 1.189628 in #10, train_rew: 1.6062, loss: 0.1384, n/ep: 388, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+EPOCH_START 12 env_step=17600
+EPOCH_START 12 env_step=18400
+EPOCH_END 12 env_step=19200
+Epoch #12: test_reward: 0.649494 ± 1.202140, best_reward: 0.664065 ± 1.189628 in #10, train_rew: 1.6091, loss: 0.1348, n/ep: 386, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/epoch_metrics.csv)
+------------------------------------------------------------------------
+Training finished in 11601.8s
+best_reward=0.6641
+best policy: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/best_policy.pth
+TensorBoard logdir: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/tb

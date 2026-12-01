@@ -1,0 +1,87 @@
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property (LogP∧QED∧Tan∧SA≤4)
+========================================================================
+device=cpu | train_envs=160 test_envs=20 | vector=DummyVectorEnv (serial)
+train_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold1.csv
+test_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold1.csv
+MAX_ACTIONS=64 OBS_DIM=77 max_steps=10
+use_action_mask=True (Masked)
+buffer=8000 step_per_collect=800 step_per_epoch=1600 max_epoch=12 batch=256 repeat=4 episode_per_test=20
+TensorBoard: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/tb | epoch CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv
+EPOCH_END 0 env_step=0
+Pre-train: test_reward: -1.064386 ± 0.728516, best_reward: -1.064386 ± 0.728516 in #pre_train
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 18:29:08
+EPOCH_START 1 env_step=0
+EPOCH_START 1 env_step=800
+EPOCH_END 1 env_step=1600
+Epoch #1: test_reward: -1.051604 ± 0.734410, best_reward: -1.051604 ± 0.734410 in #1, train_rew: -1.2892, loss: 0.0343, n/ep: 154, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 18:41:26
+EPOCH_START 2 env_step=1600
+EPOCH_START 2 env_step=2400
+EPOCH_END 2 env_step=3200
+Epoch #2: test_reward: -1.038544 ± 0.313535, best_reward: -1.038544 ± 0.313535 in #2, train_rew: -1.1913, loss: 0.0517, n/ep: 137, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 18:53:56
+EPOCH_START 3 env_step=3200
+EPOCH_START 3 env_step=4000
+EPOCH_END 3 env_step=4800
+Epoch #3: test_reward: -0.514014 ± 1.238888, best_reward: -0.514014 ± 1.238888 in #3, train_rew: 0.2390, loss: 0.1294, n/ep: 162, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:04:56
+EPOCH_START 4 env_step=4800
+EPOCH_START 4 env_step=5600
+EPOCH_END 4 env_step=6400
+Epoch #4: test_reward: -0.229938 ± 1.339656, best_reward: -0.229938 ± 1.339656 in #4, train_rew: 0.9061, loss: 0.1526, n/ep: 217, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:14:58
+EPOCH_START 5 env_step=6400
+EPOCH_START 5 env_step=7200
+EPOCH_END 5 env_step=8000
+Epoch #5: test_reward: -0.058882 ± 1.259208, best_reward: -0.058882 ± 1.259208 in #5, train_rew: 1.5640, loss: 0.1844, n/ep: 346, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:23:22
+EPOCH_START 6 env_step=8000
+EPOCH_START 6 env_step=8800
+EPOCH_END 6 env_step=9600
+Epoch #6: test_reward: 0.132388 ± 1.368250, best_reward: 0.132388 ± 1.368250 in #6, train_rew: 1.7862, loss: 0.2042, n/ep: 418, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:29:40
+EPOCH_START 7 env_step=9600
+EPOCH_START 7 env_step=10400
+EPOCH_END 7 env_step=11200
+Epoch #7: test_reward: 0.158164 ± 1.351449, best_reward: 0.158164 ± 1.351449 in #7, train_rew: 1.8841, loss: 0.1782, n/ep: 446, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:33:54
+EPOCH_START 8 env_step=11200
+EPOCH_START 8 env_step=12000
+EPOCH_END 8 env_step=12800
+Epoch #8: test_reward: 0.156369 ± 1.351787, best_reward: 0.158164 ± 1.351449 in #7, train_rew: 1.9294, loss: 0.1596, n/ep: 477, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+EPOCH_START 9 env_step=12800
+EPOCH_START 9 env_step=13600
+EPOCH_END 9 env_step=14400
+Epoch #9: test_reward: 0.156024 ± 1.351440, best_reward: 0.158164 ± 1.351449 in #7, train_rew: 1.9422, loss: 0.1431, n/ep: 483, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+EPOCH_START 10 env_step=14400
+EPOCH_START 10 env_step=15200
+EPOCH_END 10 env_step=16000
+Epoch #10: test_reward: 0.160653 ± 1.348881, best_reward: 0.160653 ± 1.348881 in #10, train_rew: 1.9654, loss: 0.1388, n/ep: 484, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth às 2026-08-11 19:39:45
+EPOCH_START 11 env_step=16000
+EPOCH_START 11 env_step=16800
+EPOCH_END 11 env_step=17600
+Epoch #11: test_reward: 0.157909 ± 1.351644, best_reward: 0.160653 ± 1.348881 in #10, train_rew: 1.9763, loss: 0.1303, n/ep: 498, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+EPOCH_START 12 env_step=17600
+EPOCH_START 12 env_step=18400
+EPOCH_END 12 env_step=19200
+Epoch #12: test_reward: 0.156789 ± 1.351059, best_reward: 0.160653 ± 1.348881 in #10, train_rew: 1.9868, loss: 0.1273, n/ep: 495, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/epoch_metrics.csv)
+------------------------------------------------------------------------
+Training finished in 4449.0s
+best_reward=0.1607
+best policy: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/best_policy.pth
+TensorBoard logdir: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold1/tb

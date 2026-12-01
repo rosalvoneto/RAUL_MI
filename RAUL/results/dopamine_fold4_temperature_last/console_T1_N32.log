@@ -1,0 +1,27 @@
+========================================================================
+RAUL — Temperature-based stochastic generation (multi-property)
+========================================================================
+policy       = /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/last_policy.pth
+mask         = True (Masked)
+test_csv     = dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold4.csv | n_test = 40
+n_samples    = 32 | temperature = 1.0 | horizon = 10 | seed = 12345
+
+  [5/40] agreement parcial=1.000
+  [10/40] agreement parcial=0.938
+  [15/40] agreement parcial=0.917
+  [20/40] agreement parcial=0.881
+  [25/40] agreement parcial=0.902
+  [30/40] agreement parcial=0.917
+  [35/40] agreement parcial=0.925
+  [40/40] agreement parcial=0.902
+
+------------------------------------------------------------------------
+elapsed = 1574.3s
+mean agreement with argmax   = 0.9016
+analogs_with_success (argmax) = 17/40
+raw candidates CSV = /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4_temperature_last/raw_candidates_T1_N32.csv
+Compute the 5 generation metrics with:
+  python -m Evaluation.shared_generation_metrics \
+    --candidates_csv /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4_temperature_last/raw_candidates_T1_N32.csv \
+    --train_csv dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold4.csv \
+    --output_dir /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4_temperature_last --output_prefix metrics_T1_N32

@@ -1,0 +1,67 @@
+{
+  "git_head": "75ead1a541e2b970d8db0ba8c57bdeaf176bf069",
+  "git_status_porcelain": "?? Evaluation/run_raul_folds.sh\n?? RAUL/results/dopamine_fold1/eval_console.log\n?? RAUL/results/dopamine_fold1/eval_report.txt\n?? RAUL/results/dopamine_fold1/eval_report_LAST.txt\n?? RAUL/results/dopamine_fold1/eval_results.csv\n?? RAUL/results/dopamine_fold1/eval_results_LAST.csv\n?? RAUL/results/dopamine_fold2/\n?? RAUL/results/run_raul_folds_dopamine.log",
+  "git_branch": "main",
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "argv": [
+    "/home/cobra/Git/RLDeNovo/RAUL/train.py",
+    "--train_csv",
+    "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold2.csv",
+    "--test_csv",
+    "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold2.csv",
+    "--seed",
+    "42",
+    "--use_action_mask",
+    "--output_dir",
+    "RAUL/results/dopamine_fold2"
+  ],
+  "args": {
+    "train_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold2.csv",
+    "test_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold2.csv",
+    "n_train": 0,
+    "n_test": 20,
+    "max_steps": 10,
+    "hidden_sizes": [
+      512,
+      256
+    ],
+    "lr": 0.001,
+    "ent_coef": 0.0005,
+    "gamma": 0.9,
+    "step_cost": 0.1,
+    "success_bonus": 2.0,
+    "max_epoch": 12,
+    "step_per_epoch_mult": 10,
+    "step_per_collect_mult": 5,
+    "repeat_per_collect": 4,
+    "buffer_size_mult": 50,
+    "batch_size": 256,
+    "episode_per_test_mult": 1,
+    "seed": 42,
+    "use_action_mask": true,
+    "output_dir": "RAUL/results/dopamine_fold2"
+  },
+  "meta": {
+    "objective": "LogP[2,3] QED>=0.75 Tan>=0.70 SA<=4",
+    "obs_dim": 77,
+    "max_actions": 64,
+    "hidden_sizes": [
+      512,
+      256
+    ],
+    "max_steps": 10,
+    "gamma": 0.9,
+    "step_cost": 0.1,
+    "success_bonus": 2.0,
+    "use_action_mask": true,
+    "mask_tag": "Masked",
+    "n_train": 160,
+    "n_test": 20,
+    "vector_env": "DummyVectorEnv",
+    "train_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TRN_fold2.csv",
+    "test_csv": "dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold2.csv",
+    "best_policy_path": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold2/best_policy.pth",
+    "tensorboard_dir": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold2/tb",
+    "epoch_metrics_csv": "/home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold2/epoch_metrics.csv"
+  }
+}

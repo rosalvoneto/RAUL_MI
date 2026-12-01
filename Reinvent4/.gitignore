@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+logs/
+models/*.chkpt
+results/
+configs/*.json
+data/raw/
+data/*_prepare_meta.txt
+data/*_smoke*.smi
+data/*_trn_seeds*.smi
+*.log
+tb_*/

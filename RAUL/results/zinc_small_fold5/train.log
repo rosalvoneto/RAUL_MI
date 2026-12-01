@@ -1,0 +1,84 @@
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property (LogP∧QED∧Tan∧SA≤4)
+========================================================================
+device=cpu | train_envs=160 test_envs=20 | vector=DummyVectorEnv (serial)
+train_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold5.csv
+test_csv=dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold5.csv
+MAX_ACTIONS=64 OBS_DIM=77 max_steps=10
+use_action_mask=True (Masked)
+buffer=8000 step_per_collect=800 step_per_epoch=1600 max_epoch=12 batch=256 repeat=4 episode_per_test=20
+TensorBoard: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/tb | epoch CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv
+EPOCH_END 0 env_step=0
+Pre-train: test_reward: -1.222526 ± 0.892744, best_reward: -1.222526 ± 0.892744 in #pre_train
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 22:26:59
+EPOCH_START 1 env_step=0
+EPOCH_START 1 env_step=800
+EPOCH_END 1 env_step=1600
+Epoch #1: test_reward: -0.977842 ± 1.063220, best_reward: -0.977842 ± 1.063220 in #1, train_rew: -1.2528, loss: 0.0169, n/ep: 154, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 22:37:37
+EPOCH_START 2 env_step=1600
+EPOCH_START 2 env_step=2400
+EPOCH_END 2 env_step=3200
+Epoch #2: test_reward: -0.146948 ± 1.484164, best_reward: -0.146948 ± 1.484164 in #2, train_rew: -0.9863, loss: 0.0521, n/ep: 144, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 22:47:32
+EPOCH_START 3 env_step=3200
+EPOCH_START 3 env_step=4000
+EPOCH_END 3 env_step=4800
+Epoch #3: test_reward: 0.111920 ± 1.561599, best_reward: 0.111920 ± 1.561599 in #3, train_rew: 0.5516, loss: 0.1288, n/ep: 189, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 22:56:34
+EPOCH_START 4 env_step=4800
+EPOCH_START 4 env_step=5600
+EPOCH_END 4 env_step=6400
+Epoch #4: test_reward: 0.404076 ± 1.576517, best_reward: 0.404076 ± 1.576517 in #4, train_rew: 1.2575, loss: 0.1399, n/ep: 281, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 23:04:28
+EPOCH_START 5 env_step=6400
+EPOCH_START 5 env_step=7200
+EPOCH_END 5 env_step=8000
+Epoch #5: test_reward: 0.831354 ± 1.509001, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.5695, loss: 0.1713, n/ep: 331, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+Salvando melhor policy em: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth às 2026-08-14 23:11:03
+EPOCH_START 6 env_step=8000
+EPOCH_START 6 env_step=8800
+EPOCH_END 6 env_step=9600
+Epoch #6: test_reward: 0.756753 ± 1.575676, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.7624, loss: 0.1863, n/ep: 408, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 7 env_step=9600
+EPOCH_START 7 env_step=10400
+EPOCH_END 7 env_step=11200
+Epoch #7: test_reward: 0.773195 ± 1.559379, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.8570, loss: 0.1578, n/ep: 430, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 8 env_step=11200
+EPOCH_START 8 env_step=12000
+EPOCH_END 8 env_step=12800
+Epoch #8: test_reward: 0.767550 ± 1.569921, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.8431, loss: 0.1450, n/ep: 436, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 9 env_step=12800
+EPOCH_START 9 env_step=13600
+EPOCH_END 9 env_step=14400
+Epoch #9: test_reward: 0.767353 ± 1.566128, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.9083, loss: 0.1325, n/ep: 461, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 10 env_step=14400
+EPOCH_START 10 env_step=15200
+EPOCH_END 10 env_step=16000
+Epoch #10: test_reward: 0.643778 ± 1.506376, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.9365, loss: 0.1353, n/ep: 466, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 11 env_step=16000
+EPOCH_START 11 env_step=16800
+EPOCH_END 11 env_step=17600
+Epoch #11: test_reward: 0.792916 ± 1.537195, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.9479, loss: 0.1301, n/ep: 462, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+EPOCH_START 12 env_step=17600
+EPOCH_START 12 env_step=18400
+EPOCH_END 12 env_step=19200
+Epoch #12: test_reward: 0.778095 ± 1.553080, best_reward: 0.831354 ± 1.509001 in #5, train_rew: 1.9498, loss: 0.1254, n/ep: 468, n/st: 800
+  (metrics CSV: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/epoch_metrics.csv)
+------------------------------------------------------------------------
+Training finished in 3829.0s
+best_reward=0.8314
+best policy: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/best_policy.pth
+TensorBoard logdir: /home/cobra/Git/RLDeNovo/RAUL/results/zinc_small_fold5/tb

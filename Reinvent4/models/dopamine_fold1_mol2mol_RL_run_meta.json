@@ -1,0 +1,11 @@
+{
+  "mode": "reinforce_mol2mol",
+  "run_id": "dopamine_fold1",
+  "toml": "/home/cobra/Git/RLDeNovo/Reinvent4/configs/dopamine_fold1_train.toml",
+  "chkpt": "/home/cobra/Git/RLDeNovo/Reinvent4/models/dopamine_fold1_mol2mol_RL.chkpt",
+  "seed": 42,
+  "wall_seconds": 6516.210106134415,
+  "peak_ram_mib": 11008.914,
+  "reinvent_bin": "/home/cobra/miniforge3/envs/reinvent4/bin/reinvent",
+  "log": "/home/cobra/Git/RLDeNovo/Reinvent4/logs/dopamine_fold1_train.log"
+}

@@ -1,0 +1,45 @@
+========================================================================
+RAUL — PPO vs Greedy(slot0) vs Random | multi-property success
+========================================================================
+checkpoint = last | tag = LAST
+use_action_mask = True (Masked)
+policy   = /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/last_policy.pth
+test_csv = dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold4.csv | n_eval = 40 | max_steps = 10
+
+RAUL_PPO       success: 17/40 = 42.50%  (244.6s)
+GREEDY_slot0   success: 17/40 = 42.50%  (57.3s)
+RANDOM         success: 5/40 = 12.50%  (314.4s)
+
+CSV:    /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/eval_results_LAST.csv
+Report: /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/eval_report_LAST.txt
+
+eval_report_LAST.txt
+========================================================================
+RAUL — Masked-PPO × evolutionary mutations × multi-property
+Checkpoint: LAST (last)
+use_action_mask: True (Masked)
+Success: LogP∈[2,3] ∧ QED≥0.75 ∧ Tan≥0.70 ∧ SA≤4.0
+========================================================================
+
+policy_file = /home/cobra/Git/RLDeNovo/RAUL/results/dopamine_fold4/last_policy.pth
+test_csv    = dataset/CV-5_Dopamine-ScaffoldSplit-v2/Dopamine_100_ok_TST_fold4.csv
+n_eval      = 40   max_steps = 10   MAX_ACTIONS = 64
+
+SUCCESS RATE (held-out TST):
+  RAUL/PPO (learned)         : 17/40 = 42.50%
+  Ceiling Greedy-slot0       : 17/40 = 42.50%
+  Floor   Random (masked)    : 5/40 = 12.50%
+
+  PPO − Random : +30.00 pp
+  Ceiling − PPO: +0.00 pp
+  PPO / Ceiling: 100.0%
+
+FINAL PROPERTIES — RAUL/PPO:
+  LogP OK : 80.0%
+  QED OK  : 50.0%
+  Tan OK  : 60.0%
+  SA OK   : 95.0%
+  steps/mol: mean=5.83
+
+========================================================================
+
