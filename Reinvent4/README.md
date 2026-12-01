@@ -1,48 +1,52 @@
-# REINVENT4 baseline — C1+SA (Dopamine fold1)
+# REINVENT4 baseline — C1+SA
 
-Experimento **isolado** sob `Reinvent4/`. Pacote autocontido sob este diretório (release RAUL_MI).
+Self-contained REINVENT4 experiment under `Reinvent4/` (RAUL_MI release).
 
-Usa a instalação já existente em `/home/cobra/Git/REINVENT4` (priors) e o conda **`reinvent4`**.
+For protocol checklist, prior requirements, and version notes, see
+**`REPRODUCIBILITY.md`** and **`EXTERNAL_DEPENDENCIES.md`**.
+For scientific results, read the [paper](https://doi.org/10.1002/minf.70068).
 
-## Tarefa (igual ao poc4 RAUL / DrugEx)
+## Task
 
-Sucesso (sweet spot C1+SA):
+Success criterion (C1+SA sweet spot):
 
-`LogP ∈ [2, 3]  ∧  QED ≥ 0.75  ∧  Tanimoto(lead) ≥ 0.70  ∧  SA ≤ 4.0`
+```text
+LogP ∈ [2, 3]  ∧  QED ≥ 0.75  ∧  Tanimoto(lead) ≥ 0.70  ∧  SA ≤ 4.0
+```
 
-- TRN/TST (só leitura): `datasets/dopamine/Dopamine_{TRN,TST}_foldN.csv` (histórico: `Dopamine_100_ok_*`)
-- Protocolo: **Mol2Mol** (análogos condicionados) → RL LogP+QED+SA → eval C1+SA por lead
+- TRN/TST (read-only): `datasets/dopamine/Dopamine_{TRN,TST}_foldN.csv`
+- Protocol: **Mol2Mol** (conditioned analogues) → RL on LogP+QED+SA → C1+SA eval per lead
+- Learning strategy: **DAP**; published fold TOMLs use `batch_size=2`, `max_steps=100`, seed **42**
 
-## Ambiente
+## Environment
+
+Requires an external REINVENT4 installation (priors are **not** bundled).
 
 ```bash
 conda activate reinvent4
-# CLI deve existir:
-reinvent --version
-# Prior (não copiado para cá):
-ls /home/cobra/Git/REINVENT4/priors/mol2mol_medium_similarity.prior
+reinvent --version   # expected: REINVENT 4.7.15 (see env_notes/)
+
+export REINVENT_INSTALL=/path/to/REINVENT4
+ls "$REINVENT_INSTALL/priors/mol2mol_medium_similarity.prior"
 ```
 
-Opcional: `export REINVENT_INSTALL=/home/cobra/Git/REINVENT4`
+Optional: `export REINVENT4_DEVICE=cpu` (or `cuda:0`).
 
-## Smoke (recomendado primeiro)
+## Run one fold
 
 ```bash
 conda activate reinvent4
 cd Reinvent4
+./scripts/run_one.sh --dataset dopamine --fold 1
 ```
 
-Knobs: 8 seeds × `batch_size=2` → 16 sequências/step; 2 steps RL; 4 amostras/lead.
-
-## Fold1 completo (ainda conservador)
+Conservative knobs (example):
 
 ```bash
-conda activate reinvent4
-cd Reinvent4
 N_SEEDS=16 BATCH_SIZE=2 MAX_STEPS=50 ./scripts/run_one.sh --dataset dopamine --fold 1
 ```
 
-Passos manuais:
+Manual steps:
 
 ```bash
 python scripts/00_prepare_data.py --dataset dopamine --fold 1 --n-seeds 16
@@ -51,14 +55,17 @@ python scripts/02_reinforce.py --run-id dopamine_fold1
 python scripts/03_eval_tst.py --run-id dopamine_fold1
 ```
 
-Resultados: `results/<run_id>/` (ex.: `results/dopamine_fold1/`, mesmo padrão do RAUL)
+Results land under `results/<run_id>/` (e.g. `results/dopamine_fold1/`).  
+Checkpoints `*.chkpt` are **gitignored** and remain local if you already trained them.
 
-## Figura SI — curvas de RL (CLI genérico)
+Official TOMLs for all folds are under `configs/`.
 
-O script não depende de `src/` — copie `scripts/04_plot_rl_curves.py` para outro projeto REINVENT4.
+## RL curves (optional)
+
+`scripts/04_plot_rl_curves.py` does not depend on `src/`:
 
 ```bash
-conda activate reinvent4   # ou qualquer env com matplotlib
+conda activate reinvent4
 cd Reinvent4
 python scripts/04_plot_rl_curves.py \
   --log logs/dopamine_fold1_train.log \
@@ -66,7 +73,7 @@ python scripts/04_plot_rl_curves.py \
   --title "Mol2Mol RL — Dopamine fold1"
 ```
 
-Fallback se o log não tiver as linhas `Score: … Step:`:
+Fallback if the log lacks `Score: … Step:` lines:
 
 ```bash
 python scripts/04_plot_rl_curves.py \
@@ -74,28 +81,30 @@ python scripts/04_plot_rl_curves.py \
   --out results/dopamine_fold1/rl_training_curves.png
 ```
 
-Gera também `rl_training_curves.csv` (série por step). `--no-nll` omite o eixo do Agent NLL.
-
+Also writes `rl_training_curves.csv`. Use `--no-nll` to omit the Agent NLL axis.
 
 ## Layout
 
-```
+```text
 Reinvent4/
-  README.md  PLAN.md
+  README.md
+  REPRODUCIBILITY.md
+  EXTERNAL_DEPENDENCIES.md
   env_notes/
-  src/                 # paths, C1+SA, templates TOML
-  scripts/             # prepare → configs → RL → eval
-  configs/             # TOMLs gerados (apontam para priors externos)
-  data/raw/            # .smi exportados
-  models/              # .chkpt + run_meta.json
-  results/             # eval C1+SA
+  src/          # paths, C1+SA helpers, TOML templates
+  scripts/      # prepare → configs → RL → eval → plots
+  configs/      # fold TOMLs / JSON (reference external prior)
+  data/         # prepare meta; raw .smi (often local)
+  models/       # *.chkpt (local; gitignored)
+  results/      # evaluation artefacts
   logs/
 ```
 
-## Memória (por que não usar N=64 × batch=16)
+## Memory note
 
-Mol2Mol multiplica `smiles_file × batch_size` a cada step. Em testes anteriores: 64×16 ≈ 27 GiB peak. Este baseline usa N_seeds pequeno e `batch_size=2`.
+Mol2Mol multiplies `smiles_file × batch_size` each step. Large `(N_seeds × batch_size)`
+settings can peak at tens of GiB. This baseline keeps `batch_size=2` and modest seed counts.
 
-## O que isto NÃO é
+## What this is not
 
-Não é refinamento iterativo tipo Lameijer/RAUL. É geração Mol2Mol + filtro/score C1+SA.
+Not iterative Lameijer/RAUL refinement. It is Mol2Mol generation plus C1+SA scoring/filtering.

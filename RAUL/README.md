@@ -15,6 +15,9 @@ Utility guiding search / slot ranking (product form):
 U = f_LogP · f_QED · f_Tanimoto · f_SA
 ```
 
+For scientific results and discussion, see the
+[paper](https://doi.org/10.1002/minf.70068).
+
 ## Theoretical inspiration
 
 The nine parametric graph-edit operators follow the spirit of Lameijer et al.
@@ -38,17 +41,20 @@ RAUL/
     masked_ppo_policy.py
     action_masking.py
     custom_logger.py                          # TensorBoard + epoch CSV
+  generation/
+    stochastic_sampler.py                     # temperature sampling (T=1, N=32, …)
   plotting/
     plot_train_reward.py
   smiles_utils.py                             # local SMILES / fingerprint helpers
   train.py
   evaluate.py
+  evaluate_argmax.py
   README.md
 ```
 
 `RAUL/` is self-contained: it does **not** import from other project packages.
-Third-party deps (RDKit, PyTorch, Tianshou, Gymnasium, …) and dataset CSVs under
-`dataset/` are expected at the repository root.
+Third-party deps (RDKit, PyTorch, Tianshou, Gymnasium, …) and CSVs under
+`datasets/` are expected at the repository root.
 
 ## Dependencies
 
@@ -59,12 +65,23 @@ Third-party deps (RDKit, PyTorch, Tianshou, Gymnasium, …) and dataset CSVs und
 
 ## Train
 
-From the repository root (with the project venv active):
+From the repository root (project venv active):
 
 ```bash
 python -m RAUL.train \
-  --train_csv dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TRN_fold1.csv \
-  --test_csv  dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold1.csv \
+  --train_csv datasets/dopamine/Dopamine_TRN_fold1.csv \
+  --test_csv  datasets/dopamine/Dopamine_TST_fold1.csv \
+  --seed 42 \
+  --use_action_mask \
+  --output_dir RAUL/results/dopamine_fold1_run
+```
+
+ZINC Small:
+
+```bash
+python -m RAUL.train \
+  --train_csv datasets/zinc_small/Zinc_Small_TRN_fold1.csv \
+  --test_csv  datasets/zinc_small/Zinc_Small_TST_fold1.csv \
   --seed 42 \
   --use_action_mask \
   --output_dir RAUL/results/zinc_small_fold1
@@ -76,11 +93,11 @@ Ablation without logit masking:
 python -m RAUL.train --no-use_action_mask --output_dir RAUL/results/zinc_small_fold1_nomask
 ```
 
-Key defaults match the validated ZINC Small fold1 protocol: `max_steps=10`,
-`max_epoch=12`, `n_test=20` (in-training test envs), DummyVectorEnv (serial),
-`seed=42`, action mask on.
+Key defaults match the published protocol: `max_steps=10`, `max_epoch=12`,
+`n_test=20` (in-training test envs), DummyVectorEnv (serial), `seed=42`, action mask on.
+Training scripts force CPU (`CUDA_VISIBLE_DEVICES=""`) for protocol fidelity.
 
-Artifacts written under `--output_dir`:
+Artifacts under `--output_dir`:
 
 | File | Role |
 |------|------|
@@ -92,70 +109,52 @@ Artifacts written under `--output_dir`:
 
 ## Evaluate
 
-Prefer **last** checkpoint for reporting (held-out TST is not used for selection):
+Prefer the **last** checkpoint for reporting (held-out TST is not used for selection):
 
 ```bash
-python -m RAUL.evaluate \
-  --run_dir RAUL/results/zinc_small_fold1 \
-  --test_csv dataset/CV-5-ScaffoldSplit-v2-Small/Zinc_Small_TST_fold1.csv \
+python -m RAUL.evaluate_argmax \
+  --run_dir RAUL/results/dopamine_fold1 \
+  --test_csv datasets/dopamine/Dopamine_TST_fold1.csv \
   --checkpoint last
 ```
 
-Compares RAUL/PPO, Greedy-slot0 (immediate best utility), and masked Random on the
-same environment.
+`evaluate.py` also compares Greedy-slot0 and masked Random on the same environment
+when you want that three-way baseline in one run.
+
+## Stochastic generation
+
+```bash
+python -m RAUL.generation.stochastic_sampler \
+  --run_dir RAUL/results/dopamine_fold1 \
+  --test_csv datasets/dopamine/Dopamine_TST_fold1.csv \
+  --train_csv datasets/dopamine/Dopamine_TRN_fold1.csv \
+  --temperature 1.0 \
+  --n_samples 32 \
+  --seed 12345 \
+  --output_dir RAUL/results/dopamine_fold1_temperature_last
+```
 
 ## Plot
 
 ```bash
 python -m RAUL.plotting.plot_train_reward \
-  --csv RAUL/results/zinc_small_fold1/epoch_metrics.csv \
-  --output RAUL/results/zinc_small_fold1/train_reward.png \
+  --csv RAUL/results/dopamine_fold1/epoch_metrics.csv \
+  --output RAUL/results/dopamine_fold1/train_reward.png \
   --train_only
 ```
 
-## Reference numbers (ZINC Small fold1, Masked, seed=42)
+## Batch scripts
 
-| Metric | Value |
-|--------|-------|
-| `best_reward` | ≈ 0.1607 @ epoch 10 |
-| PPO success | 16 / 38 |
-| Greedy-slot0 | 16 / 38 |
-| Random | 2 / 38 |
-
-## Manuscript reproducibility (Rev_v4)
-
-The submitted paper reports RAUL with the **final training checkpoint**
-(`last_policy.pth`, epoch 12, no early stopping). Training seed **42**;
-stochastic generation (§4.2) seed **12345**; Random baseline in argmax eval seed
-**123**.
-
-### Canonical result artifacts (use these, not legacy CSVs)
-
-| Paper section | Metric | Location |
-|---------------|--------|----------|
-| §4.2 Tables 4–5 | Pooled T=1, N=32 | `RAUL/results/{zinc_small,dopamine}_fold{1-5}_temperature_last/metrics_T1_N32_summary.json` |
-| §4.3 Table 6 | Lead-level argmax / Greedy / Random | `RAUL/results/{zinc_small,dopamine}_fold{1-5}/eval_results_ARGMAX.csv` |
-| Figure 2 | Train reward mean ± std (10 folds) | `RAUL/results/{zinc_small,dopamine}_fold{1-5}/epoch_metrics.csv` |
-| §4.4 Figure 6 | Example trajectory | `RAUL/results/dopamine_fold1/trajectory_figure_candidate/` |
-
-### Scripts
+Helpers under `Evaluation/scripts/` (from repo root):
 
 ```bash
-# T=1 generation with last_policy.pth (writes *_temperature_last/, does not touch *_temperature/)
-Evaluation/run_raul_temperature_folds_last.sh
-
-# Argmax / Greedy / Random on full TST (LAST checkpoint)
-Evaluation/run_raul_argmax_eval_folds.sh
+Evaluation/scripts/run_raul_temperature_folds_last.sh
+Evaluation/scripts/run_raul_argmax_eval_folds.sh
 ```
 
-### Legacy (do not cite for paper numbers)
+## Notes
 
-- `RAUL/results/*_temperature/` — T=1 runs with **`best_policy.pth`**
-- `Evaluation/paper_tables_legacy_best/` — CSV aggregates from `*_temperature/`
-  (see that folder’s README). Exception: `table_argmax_ppo_vs_greedy_random.csv`
-  is LAST-based and matches Table 6.
-
-A clean public release repo (post-acceptance) should include only `*_temperature_last/`,
-checkpoints, and scripts aligned to the table above—not the legacy folders.
-
-Reference commit at audit: `c65d46a65c7b6f44d4a31458f7ab3475b02b57fc`.
+- Published reporting uses `last_policy.pth` (final epoch), not early-stopped `best_policy.pth`.
+- Training seed **42**; stochastic generation seed **12345** (as used in the manuscript protocol).
+- Historical absolute paths in archived `meta.json` / logs are provenance only — see
+  `../HISTORICAL_PATH_RECORDS.md`.

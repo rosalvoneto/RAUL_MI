@@ -1,30 +1,43 @@
-# DrugEx baseline — C1+SA (Dopamine fold1)
+# DrugEx baseline — C1+SA
 
-Experimento **isolado** sob `DrugEx/`. Pacote autocontido sob este diretório (release RAUL_MI).
+Self-contained DrugEx experiment under `DrugEx/` (RAUL_MI release).
 
-## Tarefa (igual ao poc4 RAUL)
+For protocol checklist and version notes, see **`REPRODUCIBILITY.md`**.
+For scientific results and discussion, read the [paper](https://doi.org/10.1002/minf.70068).
 
-Sucesso (sweet spot C1+SA):
+## Task
 
-`LogP ∈ [2, 3]  ∧  QED ≥ 0.75  ∧  Tanimoto(lead) ≥ 0.70  ∧  SA ≤ 4.0`
+Success criterion (C1+SA sweet spot):
 
-- TRN (somente leitura): `datasets/dopamine/Dopamine_TRN_fold1.csv`
-- TST (somente leitura): `datasets/dopamine/Dopamine_TST_fold1.csv`
-- Referência RAUL: `Evaluation/results/poc4_raul_dopamine_fold1/` (PPO = Greedy 62.5%, Random 7.5%)
+```text
+LogP ∈ [2, 3]  ∧  QED ≥ 0.75  ∧  Tanimoto(lead) ≥ 0.70  ∧  SA ≤ 4.0
+```
 
-## Refinamento no DrugEx?
+Portable data paths:
 
-**Não.** A documentação oficial ([CDDLeiden/DrugEx](https://github.com/CDDLeiden/DrugEx), [docs](https://cddleiden.github.io/DrugEx/docs/use.html)) descreve:
+- TRN: `datasets/dopamine/Dopamine_TRN_foldN.csv`
+- TST: `datasets/dopamine/Dopamine_TST_foldN.csv`
 
-| Capacidade DrugEx | É refinamento Lameijer? |
+(Resolved by `src/paths.py`.)
+
+## Is this Lameijer-style refinement?
+
+**No.** Upstream DrugEx ([CDDLeiden/DrugEx](https://github.com/CDDLeiden/DrugEx),
+[docs](https://cddleiden.github.io/DrugEx/docs/use.html)) provides:
+
+| DrugEx capability | Lameijer-style refinement? |
 |---|---|
-| Geração *de novo* (RNN / Transformer) | Não |
-| RL multiobjetivo sobre gerador | Não |
-| Scaffold / fragment-constrained generation (Graph Transformer) | **Mais próximo**, mas ainda é geração condicionada a subestrutura, não edição passo-a-passo do lead |
+| *De novo* generation (RNN / Transformer) | No |
+| Multi-objective RL over a generator | No |
+| Scaffold / fragment-constrained generation (Graph Transformer) | Closest analogue, but still substructure-conditioned generation — not step-wise lead editing |
 
-Não há API de “refinement” iterativo tipo Lameijer-9. Este baseline usa **RNN pré-treinado (Papyrus 05.5 GRU) → fine-tune no TRN → RL com LogP/QED/SA → eval por lead no TST** (melhor candidato do pool vs cada lead). Compare com RAUL/Greedy com cautela.
+There is no iterative “refinement” API like the Lameijer-9 operators used by RAUL.
+The published baseline protocol here is **Graph B**: Graph Transformer fine-tune + RL,
+Murcko fragment conditioning at evaluation (`frag_mode: murcko`), N=32 per lead.
 
-## Ambiente (conda, dedicado)
+## Environment (dedicated conda)
+
+Do **not** install DrugEx into the RAUL venv.
 
 ```bash
 conda create -n drugex python=3.10 -y
@@ -34,52 +47,38 @@ pip install --index-url https://download.pytorch.org/whl/cpu torch
 pip install "git+https://github.com/CDDLeiden/DrugEx.git@master"
 ```
 
-- **Não** instalar nada no `venv/` do RAUL.
-- Esta máquina não tem GPU NVIDIA disponível → pipeline em **CPU** (2 threads). Há monkey-patch em `src/cpu_patch.py` porque `SequenceRNN.attachToGPUs` assume CUDA.
-- Notas: `env_notes/`.
+See `env_notes/` and `../environment/DrugEx_environment.yml`. Graph runs may require
+`numpy<2`. CPU path uses `src/cpu_patch.py` when CUDA is unavailable.
 
-## Hiperparâmetros (`config.yaml`)
+## Hyperparameters (`config.yaml`)
 
-Defaults de FT/RL/eval (RNN e Graph) e critérios C1+SA estão em `DrugEx/config.yaml`.
-Os scripts leem esse arquivo; CLI (`--epochs`, etc.) ou env no `run_one.sh` sobrescrevem.
+FT / RL / eval defaults (RNN and Graph) and C1+SA criteria live in `config.yaml`.
+Scripts read this file; CLI flags or env vars in `run_one.sh` override fields.
 
 ```bash
-# editar épocas / batch / n_pool / n_per_lead / criteria...
-nano config.yaml
-
-# ou apontar outro YAML
-./scripts/run_one.sh --dataset dopamine --fold 1 --protocol rnn --config config.yaml
-DRUGEX_CONFIG=/tmp/meu.yaml ./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b
+./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b --config config.yaml
 ```
 
-## Como rodar (paramétrico)
+## How to run
 
 ```bash
 conda activate drugex
 cd DrugEx
 
-# Um fold × protocolo
+# One fold × protocol
 ./scripts/run_one.sh --dataset dopamine --fold 1 --protocol rnn      # RNN free gen
-./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_a  # Graph pretrained+Murcko
-./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b  # Graph FT+RL+Murcko
+./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_a  # Graph pretrained + Murcko
+./scripts/run_one.sh --dataset dopamine --fold 1 --protocol graph_b  # Graph FT + RL + Murcko
 ./scripts/run_one.sh --dataset zinc --fold 3 --protocol all
 
-# CV (folds 1..5 ou FOLDS=1,2)
+# Cross-validation
 ./scripts/run_cv.sh --dataset dopamine --protocol rnn
 FOLDS=1 ./scripts/run_cv.sh --dataset dopamine --protocol graph_b
 ```
 
-Downloads Zenodo só se `.pkg`/`.vocab` faltarem (`--force` nos scripts `01*`).
+Zenodo downloads run only when `.pkg` / `.vocab` files are missing (`--force` on `01*` scripts).
 
-Compat (sempre dopamine fold1):
-
-```bash
-./scripts/run_all.sh              # = run_one rnn
-./scripts/run_graph_eval_frag.sh  # = run_one graph_a
-./scripts/run_graph_ft_rl.sh      # = run_one graph_b
-```
-
-Passos manuais (hiperparâmetros vêm do `config.yaml`):
+Manual steps (hyperparameters from `config.yaml`):
 
 ```bash
 python scripts/00_prepare_data.py --dataset dopamine --fold 1
@@ -90,38 +89,34 @@ python scripts/04_reinforce.py --run-id dopamine_fold1
 python scripts/05_eval_tst_fold1.py --run-id dopamine_fold1
 ```
 
-Resultados:
-- RNN: `results/dopamine_fold1_c1sa/` (legado) ou `results/<run_id>_rnn_c1sa/`
+Typical outputs:
+
+- RNN: `results/<run_id>_rnn_c1sa/`
 - Graph A: `results/<run_id>_graph_pretrained_fragcond_murcko/`
 - Graph B: `results/<run_id>_graph_rl_fragcond_murcko/`
 
-Smoke rápido (env sobrescreve o YAML só nesses campos):
-
-```bash
-FT_EPOCHS=3 RL_EPOCHS=3 N_POOL=64 ./scripts/run_one.sh --dataset dopamine --fold 1 --protocol rnn
-```
-
-Similaridade no Graph: **condicionamento a scaffold/fragmento** (API stock `generate(input_frags=...)`), não Tan no reward do RL. Treino Graph usa pares BRICS; eval usa Murcko por lead.
+Large `*.pkg` weights are **gitignored** and stay on your machine (or are downloaded locally).
 
 ## Layout
 
-```
+```text
 DrugEx/
   README.md
-  PLAN.md
+  REPRODUCIBILITY.md
+  config.yaml
   env_notes/
-  src/                 # scoring C1+SA, env RL, patch CPU
-  scripts/             # prepare → download → preprocess → FT → RL → eval
-  data/                # cópias/encoded (gerados)
-  pretrained/          # Papyrus RNN-GRU (download)
-  models/              # checkpoints FT/RL
-  results/             # relatório final
+  src/          # C1+SA scoring, RL env helpers, CPU patch
+  scripts/      # prepare → download → preprocess → FT → RL → eval
+  data/         # prepare meta / encoded (generated)
+  pretrained/   # Papyrus weights (local / download)
+  models/       # FT/RL checkpoints (local; gitignored *.pkg)
+  results/      # evaluation artefacts
 ```
 
-## Limitações honestas
+## Limitations
 
-1. DrugEx = gerativo/RL *de novo*; RAUL = refinamento mascarado sobre sucessores Lameijer.
-2. No treino RL, Tanimoto vs lead **não** entra (não há lead de episódio); entra só na eval.
-3. Sem GPU, Graph Transformer scaffold-based ficou de fora (seria o análogo “mais próximo” de condicionar ao lead).
-4. Pool finito (`--n-pool`); taxa C1+SA depende do orçamento de amostragem.
-5. Comparação numérica com 62.5% RAUL/Greedy **não** é apple-to-apple.
+1. DrugEx is generative / *de novo* RL; RAUL is masked refinement over Lameijer successors.
+2. During RL training, Tanimoto-to-lead is **not** in the reward (no episode lead); it enters at evaluation.
+3. Graph similarity uses **scaffold/fragment conditioning**, not Tanimoto in the RL reward.
+4. Finite sampling budget (`n_per_lead` / pool size) affects observed success rates.
+5. Numerical comparison with RAUL/Greedy is **not** apple-to-apple.

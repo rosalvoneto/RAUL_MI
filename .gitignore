@@ -42,9 +42,11 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# ----- Caches & local reproduction scratch -----
-reproduction/tmp/
-reproduction/cache/
+# ----- Local-only packages (remain on disk; not published) -----
+reproduction/
+Supporting_Information/
+
+# ----- Caches / logs -----
 **/nohup*.log
 *.tfevents.*
 **/tb/
@@ -65,9 +67,5 @@ Reinvent4/data/raw/
 # ----- Optional local TensorBoard / profiler dumps -----
 **/profiler_traces/
 
-# ----- Local machine inventories / process crumbs (not for public clone) -----
-reproduction/**/rladenovo_mtime_*.tsv
-reproduction/**/*.pid
-reproduction/**/monitor_status.txt
-reproduction/**/nohup*.log
+# ----- Local machine crumbs -----
 _phase0_origin_snapshot/

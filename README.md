@@ -43,11 +43,9 @@ This README focuses on **how to run** the methods. It intentionally does **not**
 | `Reinvent4/` | Mol2Mol + DAP baseline configs, scripts, and docs |
 | `datasets/` | Portable CV folds (`dopamine/`, `zinc_small/`) |
 | `Evaluation/` | Shared metric scripts and regenerated table builders |
-| `Supporting_Information/` | Supplementary package materials |
 | `environment/` | Dependency notes for RAUL, DrugEx, and REINVENT4 |
-| `reproduction/` | Optional local clean-room artefacts (caches ignored by Git) |
 
-**Not distributed via Git (kept locally / external):** large DrugEx `*.pkg` weights, REINVENT4 `*.chkpt` checkpoints, and the external Mol2Mol prior. See `DrugEx/REPRODUCIBILITY.md`, `Reinvent4/REPRODUCIBILITY.md`, and `Reinvent4/EXTERNAL_DEPENDENCIES.md`.
+**Not distributed via Git (kept locally / external):** large DrugEx `*.pkg` weights, REINVENT4 `*.chkpt` checkpoints, the external Mol2Mol prior, local validation scratch (`reproduction/`), and the journal Supporting Information package (`Supporting_Information/`). See `DrugEx/REPRODUCIBILITY.md`, `Reinvent4/REPRODUCIBILITY.md`, and `Reinvent4/EXTERNAL_DEPENDENCIES.md`.
 
 ---
 
